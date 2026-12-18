@@ -6,9 +6,8 @@
 .logo{--h:28px;position:relative;isolation:isolate;display:block;overflow:hidden;height:var(--h);width:calc(var(--h)*2.6008);flex:none}
 .logo img{position:absolute;max-width:none;width:calc(var(--h)*3.8935);left:calc(var(--h)*-.6464);top:calc(var(--h)*-1.2091)}
 /* Animated "A": only the right part of each logo (x > 61.1 %) is layered on top of the base N + O */
-.logo .a{clip-path:inset(0 0 0 61.1%);opacity:0;filter:blur(3px);transform:translateY(4%);
-  transition:opacity .9s ease,filter .9s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
-.logo .a.on{opacity:1;filter:none;transform:none}
+.logo .a{clip-path:inset(0 0 0 61.1%);opacity:0;transition:opacity .5s ease;will-change:opacity}
+.logo .a.on{opacity:1}
 .brand{display:flex;align-items:center;gap:14px;flex:none;color:var(--ink);white-space:nowrap}
 .brand-name{font-size:11.5px;font-weight:700;letter-spacing:.16em}
 
