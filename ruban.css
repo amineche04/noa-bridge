@@ -44,6 +44,36 @@ kbd{font:11px/1 "Segoe UI",sans-serif;padding:3px 5px;border:1px solid var(--lin
 .win button:hover{background:var(--bg)}
 .win button.x:hover{background:#e81123;color:#fff}
 .win .i{width:16px;height:16px;stroke-width:1.3}
+
+/* ---------- Barre du haut : vert foncé, comme l'accueil et les pages M1/M2/M3 ---------- */
+.top{background:#0d4a2b;border-bottom-color:#0a3d23;color:#fff}
+.top .brand{color:#fff}
+.top .burger{color:rgba(255,255,255,.9)}
+.top .burger:hover{background:rgba(255,255,255,.12);color:#fff}
+.top .burger[aria-expanded=true]{background:rgba(255,255,255,.2);color:#fff}
+.top .home-back{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.35);color:#fff}
+.top .home-back:hover{background:rgba(255,255,255,.2);border-color:rgba(255,255,255,.55);color:#fff}
+.top .quick{border-left-color:rgba(255,255,255,.22)}
+.top .crumbs{color:rgba(255,255,255,.72)}
+.top .crumbs a:hover,.top .crumbs b{color:#fff}
+.top .saved{color:#7ee2a6}
+.top .saved.no{color:#ffc46b}
+.top .search{border-color:rgba(255,255,255,.22);background:rgba(255,255,255,.1);color:rgba(255,255,255,.75)}
+.top .search input{color:#fff}
+.top .search input::placeholder{color:rgba(255,255,255,.68)}
+.top .search:focus-within{border-color:#fff;background:#fff;color:var(--mut);box-shadow:0 0 0 3px rgba(255,255,255,.25)}
+.top .search:focus-within input{color:var(--ink)}
+.top .search:focus-within input::placeholder{color:var(--mut)}
+.top kbd{border-color:rgba(255,255,255,.3);background:transparent;color:rgba(255,255,255,.75)}
+.top #hits{color:var(--ink)}
+.top .ib{color:rgba(255,255,255,.88)}
+.top .ib:hover{background:rgba(255,255,255,.12);color:#fff}
+.top .ib:disabled{color:rgba(255,255,255,.88);background:none}
+.top .avatar{background:#fff;color:#0d4a2b}
+.top .win button{color:rgba(255,255,255,.85)}
+.top .win button:hover{background:rgba(255,255,255,.12);color:#fff}
+.top .win button.x:hover{background:#e81123;color:#fff}
+.top :focus-visible{outline-color:#fff}
 .status{grid-area:status;display:flex;align-items:center;gap:20px;padding:0 14px;background:var(--side);color:#cfe9d8;font-size:11.5px;white-space:nowrap;overflow:hidden;z-index:5}
 .status b{color:#fff;font-weight:600}
 .status .sp{flex:1}
