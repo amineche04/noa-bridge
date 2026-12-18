@@ -5,6 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NOA · Bridge Engineering — Centre de démarrage</title>
+<meta name="claude:search" content="Desktop-style start screen for a bridge engineering tool: a dark green top bar, a welcome panel with an animated bridge illustration, and three module cards (Bridge Modeler, Bridge Engine, Bridge Rebar). Each module opens a catalogue of standard bridge deck types grouped by structural family, with 3D views and cross-section drawings for road or rail. Also an engineering dashboard, software launcher or ouvrages d art catalogue.">
 <style>
 *{box-sizing:border-box}
 :root{
@@ -314,7 +315,8 @@ dialog.modal::backdrop{background:rgba(12,24,17,.45)}
 @media (max-width:760px){.mod{display:flex}.mod-art{height:190px;border-right:0;border-bottom:1px solid var(--line2)}}
 /* Start-up: heavy drawings are painted a few frames after the page shows (no freeze on the first frame) */
 .hero-art svg,.mod-art svg{transition:opacity .3s ease}
-.st-hero .hero-art svg,.st-mods .mod-art svg{visibility:hidden;opacity:0}
+.st-hero .hero-art svg,.st-mods .mod-art svg{opacity:0}
+.hero-art svg{will-change:opacity}
 </style>
 <link rel="stylesheet" href="navigation.css">
 </head>
