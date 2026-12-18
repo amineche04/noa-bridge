@@ -10,7 +10,7 @@
 :root{
   --g:#17994a;--g6:#12823d;--g50:#eef8f2;--g100:#d8f0e1;
   --ink:#18221c;--ink2:#3b4741;--mut:#6f7b75;--line:#e3e8e5;--line2:#eef1ef;
-  --bg:#f3f5f4;--side:#0e5a2c;--amber:#a5640a;--amberbg:#fdf3e1;
+  --bg:#f3f5f4;--side:#0e5a2c;
   --r:8px;
   font-family:"Segoe UI",Inter,system-ui,-apple-system,sans-serif;font-size:13px;color:var(--ink)
 }
@@ -170,7 +170,6 @@ kbd{font:11px/1 "Segoe UI",sans-serif;padding:3px 5px;border:1px solid var(--lin
 
 .pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:11.5px;font-weight:500;line-height:1.5;white-space:nowrap}
 .pill.green{background:var(--g50);color:var(--g6)}
-.pill.amber{background:var(--amberbg);color:var(--amber)}
 .pill.gray{background:#f1f3f2;color:var(--mut)}
 
 /* ---------- Lower zone: studies (wide) + team activity side by side, same height, down to the bottom ---------- */
@@ -320,9 +319,7 @@ dialog.modal::backdrop{background:rgba(12,24,17,.45)}
 <!-- Icon sprite -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></symbol>
-  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M10 3.5 11.7 8.3 16.5 10 11.7 11.7 10 16.5 8.3 11.7 3.5 10 8.3 8.3z"/><path d="M18 14.5l.8 1.7 1.7.8-1.7.8-.8 1.7-.8-1.7-1.7-.8 1.7-.8z"/><path d="M18 3v3M16.5 4.5h3"/></symbol>
   <symbol id="i-bridge" viewBox="0 0 24 24"><path d="M2 8h20"/><path d="M4 8v12M20 8v12"/><path d="M7 20a5 5 0 0 1 10 0"/><path d="M9 8v6M12 8v5M15 8v6"/></symbol>
-  <symbol id="i-plan" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/><path d="M13 13h4M13 17h4"/></symbol>
   <symbol id="i-bag" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 13h18M11 13v2h2v-2"/></symbol>
   <symbol id="i-lib" viewBox="0 0 24 24"><path d="M4 4v16M8 4v16"/><path d="m12 4.5 3.8 15.5"/><path d="M18 4h2v16h-2z"/></symbol>
   <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18"/></symbol>
@@ -347,7 +344,6 @@ dialog.modal::backdrop{background:rgba(12,24,17,.45)}
   <symbol id="i-min" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
   <symbol id="i-max" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14"/></symbol>
   <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
-  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
   <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M15.5 4.6a3.5 3.5 0 0 1 0 6.8"/><path d="M18 14.2a6.5 6.5 0 0 1 3.5 5.8"/></symbol>
 </svg>
 

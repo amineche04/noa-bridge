@@ -140,7 +140,6 @@
     const last = Math.max(0, ...rows.map(r => +r.dataset.t || 0)), saved = $('#st-saved');
     if (saved) { saved.hidden = !last; if (last) saved.lastChild.textContent = 'Dernière modification ' + quand(last); }
   };
-  window.NOA_refreshHome = live;
   if (home) {
     new MutationObserver(live).observe(home, { childList: true });
     live();

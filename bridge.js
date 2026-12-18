@@ -30,7 +30,6 @@
       });
     },
     on(name, fn) { (listeners[name] ||= []).push(fn); },
-    toast,
     goStudy, // opening a study: notice only for now
   };
 
