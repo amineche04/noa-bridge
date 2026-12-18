@@ -24,7 +24,7 @@
 .burger[aria-expanded=true] .l3{transform:rotate(-45deg) translateY(-6px)}
 
 /* ---------- Volet de navigation : vert NOA (celui du O et du A du logo), texte clair ---------- */
-.side{position:fixed;top:46px;bottom:0;left:0;z-index:45;width:272px;max-width:86vw;
+.side{position:fixed;top:46px;bottom:0;left:0;z-index:45;width:300px;max-width:86vw;
   display:flex;flex-direction:column;justify-content:space-between;gap:16px;padding:14px 12px 12px;
   background:linear-gradient(180deg,#17994a 0%,#14873f 60%,#117536 100%);color:#fff;
   box-shadow:16px 0 40px rgba(10,40,22,.28);overflow:auto;
@@ -43,7 +43,7 @@
 .side .nav.active{background:rgba(255,255,255,.2);color:#fff;font-weight:700}
 .side .nav.active .i{color:#fff}
 /* "NOA CENTRE TECHNIQUE": the NOA wordmark as a small logo, at the height of the capitals */
-.nav-ct{display:inline-flex;align-items:center;gap:6px;letter-spacing:.03em}
+.nav-ct{display:inline-flex;align-items:center;gap:6px;letter-spacing:.02em;white-space:nowrap}
 .nav-logo{--h:15px;position:relative;flex:none;overflow:hidden;height:var(--h);width:calc(var(--h)*2.6008)}
 .nav-logo img{position:absolute;max-width:none;width:calc(var(--h)*3.8935);left:calc(var(--h)*-.6464);top:calc(var(--h)*-1.2091)}
 .side .nav.active::before{content:"";position:absolute;left:0;top:9px;bottom:9px;width:3px;border-radius:0 3px 3px 0;background:#fff}
