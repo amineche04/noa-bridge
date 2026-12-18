@@ -160,6 +160,9 @@ h1{margin:10px 0 6px;font-family:var(--serif);font-size:34px;font-weight:500;let
 .fam:hover .fam-go:not([aria-pressed="true"]) .i{transform:translateX(3px)}
 .fam.on .fam-go{background:var(--g50);border-color:#a9d6b9;color:var(--g6)}
 .fam:focus-visible,.fam-go:focus-visible{outline:2px solid var(--g);outline-offset:2px}
+.m2-fam .fam-pic img{object-fit:contain;background:#fff}
+.m2-fam .fam-pic img:first-child{height:auto;aspect-ratio:487/262;object-position:50% 50%}
+.m2-fam .fam-pic img:last-child{aspect-ratio:487/200;border-top:0}
 @media (prefers-reduced-motion:reduce){.fam,.fam-pic img:first-child,.fam-go .i{transition:none}.fam:hover{translate:none}.fam:hover .fam-pic img:first-child{transform:none}}
 .fam-bar{display:flex;align-items:center;gap:14px;margin:0 0 14px;padding-bottom:10px;border-bottom:1px solid var(--line)}
 .fam-bar > span{color:var(--mut);font-size:13px;font-weight:600;letter-spacing:.02em}
@@ -478,7 +481,7 @@ dialog.modal::backdrop{background:rgba(12,24,17,.45)}
   const setMode = m => {
     modeBtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === m)));
     picImgs.forEach(i => {
-      const pick = () => m === 'rail' ? fer(i.dataset.road) : i.dataset.road; // dataset.road may change (Bridge Modeler plans)
+      const pick = () => m === 'rail' ? (i.dataset.rail || fer(i.dataset.road)) : i.dataset.road; // dataset.road may change (Bridge Modeler plans)
       if (i.getAttribute('src') === pick()) return;
       i.classList.add('swap');
       setTimeout(() => { i.src = pick(); i.classList.remove('swap'); }, 160);
@@ -636,14 +639,19 @@ dialog.modal::backdrop{background:rgba(12,24,17,.45)}
       img.alt = img.alt.replace('coupe transversale', 'plan de ferraillage');
     });
   }
-  if (id === 'm2') { // families: the M2 sections already used by the models (same model as the 3D view)
+  if (id === 'm2') { // families: dedicated 3D view + section renders (road); the railway mode keeps the model renders
+    document.documentElement.classList.add('m2-fam');
     const rail = !!document.querySelector('#mode [data-v=rail][aria-pressed=true]');
     const SEC = { poutres: 'vipp', dalle: 'psida', cadre: 'picf', portique: 'pipo' };
     document.querySelectorAll('.fam').forEach(f => {
-      const img = f.querySelector('.fam-pic img:last-child');
-      const road = img.dataset.road = `img/ponts/${SEC[f.dataset.fam]}-coupe.jpg`;
-      img.src = rail ? road.replace(/\.jpg$/, '-fer.jpg') : road;
-      new Image().src = road.replace(/\.jpg$/, '-fer.jpg');
+      const [view, cut] = f.querySelectorAll('.fam-pic img'), k = f.dataset.fam;
+      [[view, `${k}-3d`, `${SEC[k]}-fer`], [cut, `${k}-coupe`, `${SEC[k]}-coupe-fer`]].forEach(([img, name, railName]) => {
+        img.dataset.road = `img/ponts/m2fam/${name}.jpg`;
+        img.dataset.rail = `img/ponts/${railName}.jpg`;
+        img.src = rail ? img.dataset.rail : img.dataset.road;
+        new Image().src = rail ? img.dataset.road : img.dataset.rail;
+      });
+      cut.alt = cut.alt.replace('coupe transversale', 'coupe transversale 3D');
     });
   }
   document.querySelectorAll('a.open[data-soon]').forEach(a => { a.dataset.soon = a.dataset.soon.replace(' : module de calcul', ` : ${mod[0]}`); });
