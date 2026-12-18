@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NOA · Bridge Engineering — Tabliers de ponts types</title>
+<style>
+*{box-sizing:border-box}
+:root{
+  --g:#17994a;--g6:#12823d;--g50:#eef8f2;--g100:#d8f0e1;
+  --ink:#18221c;--ink2:#3b4741;--mut:#7b8781;--line:#e3e8e5;--line2:#eef1ef;
+  --bg:#f4f6f5;--side:#0e5a2c;
+  --serif:"Cambria","Georgia","Times New Roman",serif;
+  font-family:"Segoe UI",Inter,system-ui,-apple-system,sans-serif;font-size:13px;color:var(--ink)
+}
+html,body{height:100%;margin:0}
+body{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:46px minmax(0,1fr);
+  grid-template-areas:"top" "main";background:var(--bg);overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit;text-decoration:none}
+.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+
+/* ---------- Top bar ---------- */
+.top{grid-area:top;display:flex;align-items:center;gap:16px;padding-left:10px;background:#fff;border-bottom:1px solid var(--line);min-width:0;position:relative;z-index:46}
+.crumbs{display:flex;align-items:center;gap:8px;padding-left:16px;border-left:1px solid var(--line);color:var(--mut);white-space:nowrap}
+.crumbs a:hover{color:var(--ink)}
+.crumbs b{font-weight:600;color:var(--ink)}
+.search{margin:0 auto;display:flex;align-items:center;gap:8px;width:min(460px,32vw);height:30px;padding:0 6px 0 10px;
+  border:1px solid var(--line);border-radius:6px;background:#f7f9f8;color:var(--mut);cursor:text}
+.search:focus-within{border-color:var(--g);background:#fff;box-shadow:0 0 0 3px var(--g100)}
+.search .i{width:16px;height:16px}
+.search input{flex:1;min-width:0;border:0;outline:0;background:none;font:inherit;color:var(--ink)}
+kbd{font:11px/1 "Segoe UI",sans-serif;padding:3px 5px;border:1px solid var(--line);border-radius:4px;background:#fff;color:var(--mut)}
+.top-actions{display:flex;align-items:center;gap:4px;height:100%;flex:none}
+.ib{position:relative;display:grid;place-items:center;width:30px;height:30px;border:0;border-radius:6px;background:none;color:var(--ink2)}
+.ib:hover{background:var(--bg)}
+.ib.dot::after{content:"";position:absolute;top:5px;right:6px;width:6px;height:6px;border-radius:50%;background:var(--g);box-shadow:0 0 0 2px #fff}
+.avatar{position:relative;display:grid;place-items:center;width:28px;height:28px;margin:0 12px 0 6px;border-radius:50%;background:var(--g);color:#fff;font-size:11px;font-weight:700}
+.avatar::after{content:"";position:absolute;right:-1px;bottom:-1px;width:8px;height:8px;border-radius:50%;background:#3ccf73;box-shadow:0 0 0 2px #fff}
+.win{display:flex;height:100%}
+.win button{display:grid;place-items:center;width:46px;height:100%;border:0;background:none;color:var(--ink2)}
+.win button:hover{background:var(--bg)}
+.win button.x:hover{background:#e81123;color:#fff}
+.win .i{width:16px;height:16px;stroke-width:1.3}
+
+/* ---------- Main ---------- */
+.main{grid-area:main;overflow:auto;padding:26px 32px 32px;
+  background:radial-gradient(1200px 500px at 20% -10%,#ffffff 0,rgba(255,255,255,0) 70%),var(--bg)}
+.head{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:end;gap:12px 24px;margin-bottom:22px}
+.mode{display:inline-flex;gap:2px;padding:3px;margin-bottom:2px;border:1px solid var(--line);border-radius:10px;background:#fff;
+  box-shadow:0 1px 2px rgba(16,40,26,.05)}
+.mode button{display:inline-flex;align-items:center;gap:7px;padding:7px 16px;border:0;border-radius:7px;background:none;
+  color:var(--ink2);font-size:13px;font-weight:600;transition:background .2s,color .2s}
+.mode button:hover{color:var(--ink)}
+.mode button[aria-pressed="true"]{background:var(--g);color:#fff;box-shadow:0 2px 6px rgba(23,153,74,.28)}
+.mode .i{width:17px;height:17px;stroke-width:1.8}
+.pic img{transition:opacity .25s}
+.pic img.swap{opacity:.25}
+.kicker{display:inline-flex;align-items:center;gap:7px;padding:4px 10px;border-radius:6px;background:var(--g50);color:var(--g6);
+  font-size:11.5px;font-weight:700;letter-spacing:.06em}
+.kicker .i{width:15px;height:15px;stroke-width:2}
+h1{margin:10px 0 6px;font-family:var(--serif);font-size:34px;font-weight:500;letter-spacing:-.01em;line-height:1.1}
+.lead{margin:0;color:var(--ink2);font-size:13px}
+.lead i{display:inline-block;width:4px;height:4px;margin:0 9px 2px;border-radius:50%;background:#9aa49f;vertical-align:middle}
+.head-r{justify-self:end;display:flex;flex-direction:column;align-items:flex-end;gap:16px}
+.tools{display:flex;gap:10px;align-items:center}
+.filter{position:relative}
+.btn .caret{width:14px;height:14px;margin-left:2px;color:var(--mut);transition:transform .2s}
+.btn[aria-expanded="true"]{border-color:var(--g);box-shadow:0 0 0 3px var(--g100)}
+.btn[aria-expanded="true"] .caret{transform:rotate(180deg)}
+.tag{padding:1px 7px;border-radius:999px;background:var(--g);color:#fff;font-size:10.5px;font-weight:700;letter-spacing:.04em}
+.menu{position:absolute;right:0;top:calc(100% + 8px);z-index:20;width:250px;padding:6px;background:#fff;border:1px solid var(--line);
+  border-radius:10px;box-shadow:0 16px 40px rgba(16,40,26,.14);animation:pop .16s ease}
+@keyframes pop{from{opacity:0;transform:translateY(-4px)}}
+.menu-h{padding:8px 10px 6px;font-size:10.5px;font-weight:700;letter-spacing:.08em;color:var(--mut);text-transform:uppercase}
+.menu button{display:flex;align-items:center;gap:10px;width:100%;padding:8px 10px;border:0;border-radius:7px;background:none;font-size:13px;text-align:left}
+.menu button:hover{background:#f3f6f4}
+.menu button[aria-checked="true"]{background:var(--g50);color:var(--g6);font-weight:600}
+.menu em{margin-left:auto;font-style:normal;font-size:11.5px;color:var(--mut)}
+.dot{display:grid;place-items:center;width:26px;height:20px;border-radius:5px;font-size:10px;font-weight:800;letter-spacing:.02em}
+.dot.all{background:conic-gradient(#8a9590 0 50%,#2f6fb3 0);width:14px;height:14px;margin:0 6px;border-radius:50%}
+.dot.ba{background:#eceff0;color:#4b5550}
+.dot.bp{background:#e5eefb;color:#2f6fb3}
+.btn{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 13px;border:1px solid var(--line);border-radius:7px;background:#fff;font-size:13px;font-weight:600;white-space:nowrap}
+.btn:hover{border-color:#c9d3cd}
+.btn .i{width:15px;height:15px}
+.btn.primary{background:var(--g);border-color:var(--g);color:#fff}
+.btn.primary:hover{background:var(--g6)}
+
+/* ---------- Pages de module (M1/M2/M3) : barre du haut vert foncé ---------- */
+.mod-bar .top{background:#0d4a2b;border-bottom-color:#0a3d23;color:#fff}
+.mod-bar .brand,.mod-bar .brand-name{color:#fff}
+.mod-bar .burger{color:rgba(255,255,255,.9)}
+.mod-bar .burger:hover{background:rgba(255,255,255,.12);color:#fff}
+.mod-bar .burger[aria-expanded=true]{background:rgba(255,255,255,.2);color:#fff}
+.mod-bar .home-back{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.35);color:#fff}
+.mod-bar .home-back:hover{background:rgba(255,255,255,.2);border-color:rgba(255,255,255,.55);color:#fff}
+.mod-bar .crumbs{border-left-color:rgba(255,255,255,.22);color:rgba(255,255,255,.72)}
+.mod-bar .crumbs a:hover,.mod-bar .crumbs b{color:#fff}
+.mod-bar .search{border-color:rgba(255,255,255,.22);background:rgba(255,255,255,.1);color:rgba(255,255,255,.75)}
+.mod-bar .search input{color:#fff}
+.mod-bar .search input::placeholder{color:rgba(255,255,255,.68)}
+.mod-bar .search:focus-within{border-color:#fff;background:#fff;color:var(--mut);box-shadow:0 0 0 3px rgba(255,255,255,.25)}
+.mod-bar .search:focus-within input{color:var(--ink)}
+.mod-bar .search:focus-within input::placeholder{color:var(--mut)}
+.mod-bar .top kbd{border-color:rgba(255,255,255,.3);background:transparent;color:rgba(255,255,255,.75)}
+.mod-bar .ib{color:rgba(255,255,255,.88)}
+.mod-bar .ib:hover{background:rgba(255,255,255,.12);color:#fff}
+.mod-bar .ib.dot::after{background:#4fd88a;box-shadow:0 0 0 2px #0d4a2b}
+.mod-bar .avatar{background:#fff;color:#0d4a2b}
+.mod-bar .avatar::after{box-shadow:0 0 0 2px #0d4a2b}
+.mod-bar .win button{color:rgba(255,255,255,.85)}
+.mod-bar .win button:hover{background:rgba(255,255,255,.12);color:#fff}
+.mod-bar .win .x:hover{background:#e81123;color:#fff}
+.mod-bar .top :focus-visible{outline-color:#fff}
+
+/* ---------- M1 · Bridge Modeler : bandeau du module (affiché seulement avec ?m=m1) ---------- */
+.mband{position:relative;display:flex;align-items:center;gap:26px;margin:-8px 0 12px;padding:16px 18px 16px 46px;border:1px solid #bfe3cc;border-radius:10px;background:#fff;box-shadow:0 1px 2px rgba(16,40,26,.04)}
+.mband[hidden]{display:none}
+.mband::before{content:"";position:absolute;top:-1px;bottom:-1px;left:-1px;width:20px;border-radius:10px 0 0 10px;background:var(--g);clip-path:polygon(0 0,45% 0,100% 50%,45% 100%,0 100%)}
+.mb-l{flex:1 1 auto;min-width:0}
+.mb-id{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.mb-tag{padding:4px 12px;border-radius:4px;background:#0e5a2f;color:#fff;font-size:14px;font-weight:700;letter-spacing:.05em;line-height:1.35;white-space:nowrap}
+.mb-dom{padding-left:14px;border-left:1px solid #9fcdb1;color:var(--g6);font-size:13px;font-weight:700;letter-spacing:.07em;white-space:nowrap}
+.mband h2{margin:12px 0 6px;font-family:var(--serif);font-size:27px;font-weight:600;letter-spacing:-.005em;line-height:1.15;color:#16382a}
+.mband p{margin:0;color:var(--ink2);font-size:12.5px;line-height:1.5}
+.mb-r{flex:none;align-self:stretch;display:flex;align-items:center;padding-left:28px;border-left:1px solid var(--line)}
+.mb-r:empty{display:none}
+.mb-r h1{margin:9px 0 5px}
+.mb-r .lead{font-size:13px}
+.head.no-title{grid-template-columns:auto minmax(0,1fr);margin-bottom:16px}
+@media (max-width:1560px){.mband h2{font-size:24px}}
+@media (max-width:1280px){.mband{flex-direction:column;align-items:stretch;gap:14px}.mb-r{padding:14px 0 0;border-left:0;border-top:1px solid var(--line)}}
+@media (max-width:720px){.mband{padding-left:36px}.mb-dom{padding-left:0;border-left:0}}
+/* ---------- Bridge Modeler : familles structurelles ---------- */
+.fams{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:20px}
+.fams[hidden],.fam-bar[hidden],.grid[hidden]{display:none}
+.fam{display:flex;flex-direction:column;min-width:0;padding:16px 16px 14px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 1px 2px rgba(16,40,26,.04);
+  cursor:pointer;transition:border-color .2s,box-shadow .2s,translate .2s;animation:rise .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--n,0) * 70ms)}
+.fam:hover{border-color:#a9d6b9;box-shadow:0 10px 26px rgba(16,40,26,.08);translate:0 -2px}
+.fam.on{border-color:var(--g);box-shadow:0 0 0 3px var(--g100),0 10px 26px rgba(16,40,26,.08)}
+.fam-h{display:flex;align-items:center;gap:10px;min-height:30px}
+.fam-n{flex:none;padding:2px 7px;border-radius:4px;background:var(--g50);color:var(--g6);font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
+.fam-h h2{margin:0;font-family:var(--serif);font-size:23px;font-weight:500;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fam > p{min-height:2.9em;margin:8px 0 12px;color:var(--ink2);font-size:12.5px;line-height:1.45}
+.fam-pic{display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--line2);border-radius:9px;background:#fff}
+.fam-pic img{display:block;width:100%}
+.fam-pic img:first-child{height:150px;object-fit:cover;object-position:50% 45%;transition:transform .4s ease}
+.fam:hover .fam-pic img:first-child{transform:scale(1.03)}
+.fam-pic img:last-child{position:relative;aspect-ratio:900/538;border-top:1px solid var(--line2);background:#fff}
+.fam-f{display:flex;flex-direction:column;gap:12px;margin-top:auto;padding-top:14px}
+.fam-ms{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+.fam-ml{margin-right:4px;color:var(--mut);font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.fam-m{padding:2px 8px;border:1px solid #cfe7d8;border-radius:5px;background:#f6fbf8;color:#16382a;font-size:12px;font-weight:700;letter-spacing:.03em}
+.fam-go{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:36px;padding:0 14px;border:1px solid var(--g6);border-radius:8px;background:var(--g);color:#fff;font:inherit;font-size:13px;font-weight:600;cursor:pointer;transition:background .15s,color .15s,transform .1s}
+.fam-go:hover{background:var(--g6)}
+.fam-go:active{transform:translateY(1px)}
+.fam-go .i{width:15px;height:15px;stroke-width:2.2;transition:transform .15s}
+.fam:hover .fam-go:not([aria-pressed="true"]) .i{transform:translateX(3px)}
+.fam.on .fam-go{background:var(--g50);border-color:#a9d6b9;color:var(--g6)}
+.fam:focus-visible,.fam-go:focus-visible{outline:2px solid var(--g);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.fam,.fam-pic img:first-child,.fam-go .i{transition:none}.fam:hover{translate:none}.fam:hover .fam-pic img:first-child{transform:none}}
+.fam-bar{display:flex;align-items:center;gap:14px;margin:0 0 14px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.fam-bar > span{color:var(--mut);font-size:13px;font-weight:600;letter-spacing:.02em}
+.fam-bar b{color:var(--ink);font-size:15px}
+.fam-all{border:0;background:none;color:var(--g6);font:inherit;font-size:12.5px;font-weight:600;cursor:pointer}
+.fam-all:hover{text-decoration:underline}
+@media (max-width:1500px){.fams{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){.fams{grid-template-columns:1fr}}
+
+/* ---------- Cards ---------- */
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 50%;column-gap:18px;
+  padding:16px 16px 16px 18px;background:#fff;border:1px solid var(--line);border-radius:12px;
+  box-shadow:0 1px 2px rgba(16,40,26,.04);transition:box-shadow .2s,border-color .2s,transform .2s;
+  animation:rise .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--n,0) * 70ms)}
+.card:hover{border-color:#b9dcc6;box-shadow:0 10px 28px rgba(16,40,26,.08);transform:translateY(-2px)}
+.card[hidden]{display:none}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+.c-body{display:flex;flex-direction:column;min-width:0}
+.c-title{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px}
+.c-title h2{margin:2px 0 0;font-family:var(--serif);font-size:34px;font-weight:500;line-height:1}
+.c-body h3{margin:16px 0 8px;font-size:13.5px;font-weight:700;line-height:1.35}
+.c-body p{flex:1;margin:0 0 14px;color:var(--ink2);font-size:12px;line-height:1.6}
+.open{display:inline-flex;align-items:center;gap:7px;padding-top:14px;border-top:1px solid var(--line2);color:var(--g6);font-weight:600;font-size:13px}
+.open .i{width:15px;height:15px;stroke-width:2;transition:transform .15s}
+.card:hover .open .i{transform:translateX(3px)}
+.pic{position:relative;display:flex;flex-direction:column;gap:6px;min-height:340px;padding:0 0 6px;overflow:hidden;border:1px solid var(--line2);border-radius:10px;background:#eef1ef}
+.pic > img{flex:1 1 0;min-height:180px;width:100%;object-fit:cover;object-position:50% 45%;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.card:hover .pic > img{transform:scale(1.05)}
+.sec{position:relative;z-index:2;margin:0 6px;padding:5px 5px 6px;border:1px solid rgba(20,40,28,.08);
+  border-radius:9px;background:#fff;box-shadow:0 6px 18px rgba(16,40,26,.12)}
+.sec img{display:block;width:100%;aspect-ratio:900/538;object-fit:cover;border-radius:6px}
+.sec figcaption{margin:5px 4px 0;font-size:10.5px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sec figcaption b{color:var(--g6);letter-spacing:.04em;text-transform:uppercase;font-size:9.5px}
+.none{grid-column:1/-1;padding:48px;text-align:center;color:var(--mut);border:1px dashed var(--line);border-radius:12px;background:#fff}
+
+/* ---------- Dialog & toasts (desktop app) ---------- */
+dialog.modal{width:min(520px,92vw);padding:0;border:1px solid var(--line);border-radius:10px;color:var(--ink);box-shadow:0 24px 60px rgba(10,30,18,.25)}
+dialog.modal::backdrop{background:rgba(12,24,17,.45)}
+.modal form{display:grid;gap:14px;padding:20px 22px 18px}
+.modal h3{display:flex;align-items:center;gap:10px;margin:0 0 2px;font-size:16px}
+.modal .mi{display:grid;place-items:center;width:34px;height:34px;border-radius:6px;background:var(--g50);color:var(--g)}
+.modal .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.modal label{display:grid;gap:5px;font-size:12px;font-weight:600;color:var(--ink2)}
+.modal input,.modal select{height:34px;padding:0 10px;border:1px solid var(--line);border-radius:6px;font:inherit;color:var(--ink);background:#fff}
+.modal input:focus,.modal select:focus{outline:0;border-color:var(--g);box-shadow:0 0 0 3px var(--g100)}
+.modal .err{min-height:16px;margin:0;color:#c0392b;font-size:12px}
+.modal .foot{display:flex;justify-content:flex-end;gap:8px}
+#toasts{position:fixed;right:18px;bottom:18px;z-index:50;display:grid;gap:8px;pointer-events:none}
+.toast{display:flex;align-items:flex-start;gap:10px;max-width:420px;padding:11px 14px;border-radius:8px;background:#1b201d;color:#e8efe9;
+  font-size:12.5px;line-height:1.45;box-shadow:0 10px 30px rgba(0,0,0,.25);animation:toast-in .25s ease;pointer-events:auto}
+.toast::before{content:"";flex:none;width:8px;height:8px;margin-top:5px;border-radius:50%;background:#3ccf73}
+.toast.error::before{background:#ff6b5b}
+.toast.warn::before{background:#f5b041}
+.toast.out{opacity:0;transform:translateY(6px);transition:.25s}
+@keyframes toast-in{from{opacity:0;transform:translateY(8px)}}
+
+@media (max-width:1500px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:1200px){.head{grid-template-columns:1fr}.head-r{justify-self:start;align-items:flex-start}.crumbs{display:none}}
+@media (max-width:860px){.grid{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.card,.pic > img{animation:none!important;transition:none!important}}
+/* Bridge Modeler / Bridge Rebar (?m=m1, m3): name + 3D view + plan (AutoCAD section / reinforcement), no description */
+.pt-m1 .card{grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:14px;row-gap:12px}
+.pt-m1 .c-body{display:contents}
+.pt-m1 .c-body p,.pt-m1 .sec figcaption{display:none}
+.pt-m1 .c-body h3{margin:0;font-size:13px;color:var(--ink2)}
+.pt-m1 .pic{grid-column:1/-1;min-height:0;padding:0;gap:0}
+.pt-m1 .pic > img{flex:none;height:210px;min-height:0}
+.pt-m1 .sec{margin:0;padding:0;border:0;border-top:1px solid var(--line2);border-radius:0;box-shadow:none;background:#fff}
+.pt-m1 .sec img{border-radius:0}
+.pt-m1 .pic{order:1}
+.pt-m1 .open{order:2;grid-column:1/-1;justify-self:stretch;padding-top:12px}
+</style>
+<link rel="stylesheet" href="navigation.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M10 3.5 11.7 8.3 16.5 10 11.7 11.7 10 16.5 8.3 11.7 3.5 10 8.3 8.3z"/><path d="M18 14.5l.8 1.7 1.7.8-1.7.8-.8 1.7-.8-1.7-1.7-.8 1.7-.8z"/><path d="M18 3v3M16.5 4.5h3"/></symbol>
+  <symbol id="i-bridge" viewBox="0 0 24 24"><path d="M2 8h20"/><path d="M4 8v12M20 8v12"/><path d="M7 20a5 5 0 0 1 10 0"/><path d="M9 8v6M12 8v5M15 8v6"/></symbol>
+  <symbol id="i-plan" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/><path d="M13 13h4M13 17h4"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 13h18M11 13v2h2v-2"/></symbol>
+  <symbol id="i-lib" viewBox="0 0 24 24"><path d="M4 4v16M8 4v16"/><path d="m12 4.5 3.8 15.5"/><path d="M18 4h2v16h-2z"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18"/></symbol>
+  <symbol id="i-cap" viewBox="0 0 24 24"><path d="M22 9 12 4 2 9l10 5z"/><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/><path d="M22 9v6"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14"/><path d="M12 17h.01"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-headset" viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="13" width="4" height="6" rx="1.5"/><rect x="17" y="13" width="4" height="6" rx="1.5"/><path d="M19 19c0 1.5-2 2.5-5 2.5"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-trend" viewBox="0 0 24 24"><path d="m3 17 6-6 4 4 8-8"/><path d="M15 7h6v6"/></symbol>
+  <symbol id="i-caret" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-road" viewBox="0 0 24 24"><path d="M8 3 4 21M16 3l4 18"/><path d="M12 4v2.5M12 10.5v3M12 17.5V20"/></symbol>
+  <symbol id="i-train" viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="13" rx="3"/><path d="M6 10h12"/><path d="M9.5 13h.01M14.5 13h.01"/><path d="m8 16-3 5M16 16l3 5M6.5 19h11"/></symbol>
+  <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><path d="M12 12v6M9 15h6"/></symbol>
+  <symbol id="i-min" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="i-max" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+</svg>
+
+<!-- ================= TOP BAR ================= -->
+<header class="top">
+  <button type="button" class="burger" id="burger" aria-expanded="false" title="Menu" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><line class="l1" x1="4" y1="6" x2="20" y2="6"/><line class="l2" x1="4" y1="12" x2="20" y2="12"/><line class="l3" x1="4" y1="18" x2="20" y2="18"/></svg></button>
+  <a class="brand" href="index.html" title="Accueil"><span class="logo" style="--h:28px"><img class="base" src="img/logo/1.svg" alt="NOA"><img class="a on" src="img/logo/1.svg" alt="" aria-hidden="true"><img class="a" src="img/logo/2.svg" alt="" aria-hidden="true"><img class="a" src="img/logo/3.svg" alt="" aria-hidden="true"></span><span class="brand-name">BRIDGE ENGINEERING</span></a>
+  <nav class="crumbs" aria-label="Fil d'Ariane">
+    <a href="index.html">Accueil</a><span>/</span><a href="ponts-types.html" id="crumb-mod">Ponts types</a><span>/</span><b id="crumb-page">Tabliers de ponts types</b>
+  </nav>
+  <label class="search">
+    <svg class="i"><use href="#i-search"/></svg>
+    <input id="q" type="search" placeholder="Rechercher un tablier…" autocomplete="off">
+    <kbd>Ctrl K</kbd>
+  </label>
+  <div class="top-actions">
+    <button class="ib" title="Assistance"><svg class="i"><use href="#i-headset"/></svg></button>
+    <button class="ib dot" title="Notifications"><svg class="i"><use href="#i-bell"/></svg></button>
+    <button class="ib" title="Aide"><svg class="i"><use href="#i-help"/></svg></button>
+    <span class="avatar" title="Mon compte">MC</span>
+    <div class="win">
+      <button title="Réduire" data-action="window.minimize"><svg class="i"><use href="#i-min"/></svg></button>
+      <button title="Agrandir" data-action="window.toggleMaximize" id="btn-max"><svg class="i"><use href="#i-max"/></svg></button>
+      <button class="x" title="Fermer" data-action="window.close"><svg class="i"><use href="#i-close"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<!-- ================= NAVIGATION (menu hamburger) ================= -->
+<aside class="side" id="side">
+  <nav aria-label="Modules">
+    <a class="nav" href="index.html"><svg class="i"><use href="#i-home"/></svg><span>Accueil</span></a>
+    <a class="nav" href="module.html?m=handbag"><svg class="i"><use href="#i-bag"/></svg><span>HandBag</span></a>
+    <a class="nav" href="module.html?m=bibliotheque"><svg class="i"><use href="#i-lib"/></svg><span>Bibliothèque</span></a>
+    <a class="nav" href="module.html?m=liens"><svg class="i"><use href="#i-globe"/></svg><span>Liens</span></a>
+    <a class="nav" href="module.html?m=formation"><svg class="i"><use href="#i-cap"/></svg><span>Formation</span></a>
+  </nav>
+  <nav aria-label="Système">
+    <a class="nav" href="module.html?m=handbag&amp;file=options"><svg class="i"><use href="#i-sliders"/></svg><span>Réglages</span></a>
+    <a class="nav" href="module.html?m=handbag&amp;file=guide"><svg class="i"><use href="#i-help"/></svg><span>Aide</span></a>
+  </nav>
+</aside>
+
+<!-- ================= MAIN ================= -->
+<main class="main">
+  <!-- Bandeau du module M1 (Bridge Modeler) : présentation seulement, affiché par le script du module plus bas -->
+  <section class="mband" id="mband" aria-labelledby="mb-title" hidden>
+    <div class="mb-l">
+      <div class="mb-id"><span class="mb-tag" id="mb-tag">M1 · BRIDGE MODELER</span><span class="mb-dom" id="mb-dom">MODÉLISATION 3D &amp; PLANS</span></div>
+      <h2 id="mb-title">Conception et modélisation des ouvrages d'art</h2>
+      <p id="mb-desc">Définissez la géométrie de vos ouvrages, configurez leurs caractéristiques structurelles et générez automatiquement leurs modèles 3D et leurs plans techniques.</p>
+    </div>
+    <div class="mb-r" id="mb-slot"></div>
+  </section>
+
+  <section class="head" id="head">
+    <div class="head-t" id="head-t">
+      <span class="kicker" id="kicker"><svg class="i"><use href="#i-trend"/></svg>CALCULS AUTOMATIQUES</span>
+      <h1 id="page-title">Tabliers de ponts types</h1>
+      <p class="lead"><span id="count">6 modèles standards disponibles</span><i></i>Calculs automatisés &amp; RDM</p>
+    </div>
+    <div class="mode" id="mode" role="group" aria-label="Type de voie portée">
+      <button type="button" data-v="road" aria-pressed="true"><svg class="i"><use href="#i-road"/></svg>Routier</button>
+      <button type="button" data-v="rail" aria-pressed="false"><svg class="i"><use href="#i-train"/></svg>Ferroviaire</button>
+    </div>
+    <div class="head-r">
+      <div class="tools">
+        <div class="filter">
+          <button class="btn" id="btn-filter" aria-haspopup="true" aria-expanded="false" aria-controls="menu-filter">
+            <svg class="i"><use href="#i-filter"/></svg>Filtrer<span class="tag" id="filter-tag" hidden></span>
+            <svg class="i caret"><use href="#i-caret"/></svg>
+          </button>
+          <div class="menu" id="menu-filter" role="menu" hidden>
+            <div class="menu-h">Matériau</div>
+            <button role="menuitemradio" aria-checked="true" data-m="all"><span class="dot all"></span>Tous les matériaux<em></em></button>
+            <button role="menuitemradio" aria-checked="false" data-m="ba"><span class="dot ba">BA</span>Béton armé<em></em></button>
+            <button role="menuitemradio" aria-checked="false" data-m="bp"><span class="dot bp">BP</span>Béton précontraint<em></em></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bridge Modeler : choix de la famille structurelle, puis ses modèles (affiché avec ?m=m1) -->
+  <section class="fams" id="fams" aria-label="Familles structurelles" hidden>
+    <article class="fam" data-fam="poutres" style="--n:0">
+      <div class="fam-h"><span class="fam-n">01</span><h2>Pont à poutres</h2></div>
+      <p>Tablier constitué de poutres longitudinales supportant l'hourdis.</p>
+      <div class="fam-pic"><img src="img/ponts/vipp.jpg" alt="Pont à poutres : vue 3D" loading="lazy" decoding="async"><img src="img/ponts/cad/fam/poutres.svg" alt="Pont à poutres : coupe transversale" loading="lazy" decoding="async"></div>
+      <div class="fam-f"><div class="fam-ms"><span class="fam-ml">Modèles disponibles</span><span class="fam-m">VIPP</span><span class="fam-m">PPBA</span></div><button type="button" class="fam-go" aria-pressed="false"><span>Configurer le modèle</span><svg class="i"><use href="#i-arrow"/></svg></button></div>
+    </article>
+    <article class="fam" data-fam="dalle" style="--n:1">
+      <div class="fam-h"><span class="fam-n">02</span><h2>Pont-dalle</h2></div>
+      <p>Tablier constitué d'une dalle porteuse reposant directement sur ses appuis.</p>
+      <div class="fam-pic"><img src="img/ponts/psida.jpg" alt="Pont-dalle : vue 3D" loading="lazy" decoding="async"><img src="img/ponts/cad/fam/dalle.svg" alt="Pont-dalle : coupe transversale" loading="lazy" decoding="async"></div>
+      <div class="fam-f"><div class="fam-ms"><span class="fam-ml">Modèles disponibles</span><span class="fam-m">PSIDA</span><span class="fam-m">PSI-DP</span></div><button type="button" class="fam-go" aria-pressed="false"><span>Configurer le modèle</span><svg class="i"><use href="#i-arrow"/></svg></button></div>
+    </article>
+    <article class="fam" data-fam="cadre" style="--n:2">
+      <div class="fam-h"><span class="fam-n">03</span><h2>Pont-cadre fermé</h2></div>
+      <p>Structure fermée constituée d'un tablier, de deux piédroits et d'un radier.</p>
+      <div class="fam-pic"><img src="img/ponts/picf.jpg" alt="Pont-cadre fermé : vue 3D" loading="lazy" decoding="async"><img src="img/ponts/cad/fam/cadre.svg" alt="Pont-cadre fermé : coupe transversale" loading="lazy" decoding="async"></div>
+      <div class="fam-f"><div class="fam-ms"><span class="fam-ml">Modèles disponibles</span><span class="fam-m">PICF</span></div><button type="button" class="fam-go" aria-pressed="false"><span>Configurer le modèle</span><svg class="i"><use href="#i-arrow"/></svg></button></div>
+    </article>
+    <article class="fam" data-fam="portique" style="--n:3">
+      <div class="fam-h"><span class="fam-n">04</span><h2>Pont-portique ouvert</h2></div>
+      <p>Structure ouverte constituée d'un tablier reposant sur des appuis verticaux.</p>
+      <div class="fam-pic"><img src="img/ponts/pipo.jpg" alt="Pont-portique ouvert : vue 3D" loading="lazy" decoding="async"><img src="img/ponts/cad/fam/portique.svg" alt="Pont-portique ouvert : coupe transversale" loading="lazy" decoding="async"></div>
+      <div class="fam-f"><div class="fam-ms"><span class="fam-ml">Modèles disponibles</span><span class="fam-m">PIPO</span></div><button type="button" class="fam-go" aria-pressed="false"><span>Configurer le modèle</span><svg class="i"><use href="#i-arrow"/></svg></button></div>
+    </article>
+  </section>
+  <div class="fam-bar" id="fam-bar" hidden><span>Modèles · <b id="fam-name"></b></span><button type="button" class="fam-all" id="fam-all">Toutes les familles</button></div>
+
+  <section class="grid" id="grid">
+    <article class="card" style="--n:0" data-mat="bp" data-fam="poutres" data-p="40">
+      <div class="c-body">
+        <div class="c-title"><h2>VIPP</h2></div>
+        <h3>Viaduc à travées indépendantes à poutres précontraintes</h3>
+        <p>Vérification complète du tablier selon le programme VIPP-EL du SETRA. Poutres précontraintes à fils adhérents ou post-tension.</p>
+        <a class="open" href="#" data-soon="VIPP-EL : module de calcul bientôt disponible.">Ouvrir VIPP-EL<svg class="i"><use href="#i-arrow"/></svg></a>
+      </div>
+      <div class="pic"><img src="img/ponts/vipp.jpg" alt="Tablier VIPP : poutres précontraintes sur piles"><figure class="sec"><img src="img/ponts/vipp-coupe.jpg" alt="Coupe transversale VIPP"><figcaption><b>Coupe</b> · Poutres I à talon · BP</figcaption></figure></div>
+    </article>
+
+    <article class="card" style="--n:1" data-mat="ba" data-fam="poutres" data-p="30">
+      <div class="c-body">
+        <div class="c-title"><h2>PPBA</h2></div>
+        <h3>Pont à poutres en béton armé</h3>
+        <p>Tabliers à poutres préfabriquées BA : sollicitations par la méthode de Guyon-Massonnet, calcul de flexion et d'effort tranchant.</p>
+        <a class="open" href="#" data-soon="PPBA : module de calcul bientôt disponible.">Ouvrir PPBA<svg class="i"><use href="#i-arrow"/></svg></a>
+      </div>
+      <div class="pic"><img src="img/ponts/ppba.jpg" alt="Tablier PPBA : poutres en béton armé sur culées"><figure class="sec"><img src="img/ponts/ppba-coupe.jpg" alt="Coupe transversale PPBA"><figcaption><b>Coupe</b> · Poutres BA + entretoises</figcaption></figure></div>
+    </article>
+
+    <article class="card" style="--n:2" data-mat="ba" data-fam="dalle" data-p="65">
+      <div class="c-body">
+        <div class="c-title"><h2>PSIDA</h2></div>
+        <h3>Passage supérieur ou inférieur en dalle armée</h3>
+        <p>Dalles en béton armé à travées continues, pleines ou à encorbellement. Calcul des moments et ferraillage.</p>
+        <a class="open" href="#" data-soon="PSIDA : module de calcul bientôt disponible.">Ouvrir PSIDA<svg class="i"><use href="#i-arrow"/></svg></a>
+      </div>
+      <div class="pic"><img src="img/ponts/psida.jpg" alt="Tablier PSIDA : dalle armée sur piles circulaires"><figure class="sec"><img src="img/ponts/psida-coupe.jpg" alt="Coupe transversale PSIDA"><figcaption><b>Coupe</b> · Dalle pleine BA</figcaption></figure></div>
+    </article>
+
+    <article class="card" style="--n:3" data-mat="bp" data-fam="dalle" data-p="45">
+      <div class="c-body">
+        <div class="c-title"><h2>PSI-DP</h2></div>
+        <h3>Passage supérieur ou inférieur en dalle précontrainte</h3>
+        <p>Dalles continues précontraintes par câbles : tracé des câbles, pertes de précontrainte, vérifications aux ELU / ELS.</p>
+        <a class="open" href="#" data-soon="PSIDP-EL : module de calcul bientôt disponible.">Ouvrir PSIDP-EL<svg class="i"><use href="#i-arrow"/></svg></a>
+      </div>
+      <div class="pic"><img src="img/ponts/psidp.jpg" alt="Tablier PSI-DP : dalle précontrainte, câbles et ferraillage"><figure class="sec"><img src="img/ponts/psidp-coupe.jpg" alt="Coupe transversale PSIDP"><figcaption><b>Coupe</b> · Dalle précontrainte · BP</figcaption></figure></div>
+    </article>
+
+    <article class="card" style="--n:4" data-mat="ba" data-fam="cadre" data-p="50">
+      <div class="c-body">
+        <div class="c-title"><h2>PICF</h2></div>
+        <h3>Passage inférieur en cadre fermé</h3>
+        <p>Cadres en béton armé enterrés : poussée des terres, charges routières et ferroviaires, radier.</p>
+        <a class="open" href="#" data-soon="PICF-EL : module de calcul bientôt disponible.">Ouvrir PICF-EL<svg class="i"><use href="#i-arrow"/></svg></a>
+      </div>
+      <div class="pic"><img src="img/ponts/picf.jpg" alt="Ouvrage PICF : cadre fermé sous remblai"><figure class="sec"><img src="img/ponts/picf-coupe.jpg" alt="Coupe transversale PICF"><figcaption><b>Coupe</b> · Cadre fermé BA</figcaption></figure></div>
+    </article>
+
+    <article class="card" style="--n:5" data-mat="ba" data-fam="portique" data-p="55">
+      <div class="c-body">
+        <div class="c-title"><h2>PIPO</h2></div>
+        <h3>Passage inférieur en portique ouvert</h3>
+        <p>Portiques en béton armé sur semelles : traverse, piédroits, fondations directes, butées.</p>
+        <a class="open" href="#" data-soon="PIPO-EL : module de calcul bientôt disponible.">Ouvrir PIPO-EL<svg class="i"><use href="#i-arrow"/></svg></a>
+      </div>
+      <div class="pic"><img src="img/ponts/pipo.jpg" alt="Ouvrage PIPO : portique ouvert sur semelles"><figure class="sec"><img src="img/ponts/pipo-coupe.jpg" alt="Coupe transversale PIPO"><figcaption><b>Coupe</b> · Portique ouvert BA</figcaption></figure></div>
+    </article>
+
+    <div class="none" id="none" hidden>Aucun modèle ne correspond à votre recherche.</div>
+  </section>
+</main>
+
+<!-- ================= NEW STUDY DIALOG (desktop app) ================= -->
+<dialog class="modal" id="dlg-study">
+  <form method="dialog" id="form-study" novalidate>
+    <h3><span class="mi"><svg class="i"><use href="#i-file"/></svg></span>Nouveau projet</h3>
+    <div class="row">
+      <label>Code ouvrage<input name="code" placeholder="OA-08" required autocomplete="off"></label>
+      <label>Phase
+        <select name="phase"><option>APS</option><option>APD</option><option>EXE</option></select>
+      </label>
+    </div>
+    <label>Désignation<input name="name" placeholder="Pont sur Oued …" required autocomplete="off"></label>
+    <label>Type d'ouvrage
+      <select name="type">
+        <option>VIPP</option><option>PPBA</option><option>PSI-DA</option><option>PSI-DP</option>
+        <option>PICF</option><option>PIPO</option><option>Autre</option>
+      </select>
+    </label>
+    <p class="err" id="study-err"></p>
+    <div class="foot">
+      <button type="button" class="btn" id="study-cancel">Annuler</button>
+      <button type="submit" class="btn primary"><svg class="i"><use href="#i-check"/></svg>Créer le projet</button>
+    </div>
+  </form>
+</dialog>
+<div id="toasts" aria-live="polite"></div>
+
+<script>
+(() => {
+  // Single active item in a group (real links navigate, "#" links stay on the page)
+  document.querySelectorAll('.nav').forEach(el => el.addEventListener('click', e => {
+    if ((el.getAttribute('href') || '#') !== '#') return;
+    e.preventDefault();
+  }));
+
+  // Material filter (BA / BP) + search
+  // Routier / Ferroviaire: same structures, the carriageway becomes a railway track ("-fer" renders)
+  const picImgs = [...document.querySelectorAll('.pic img, .fam-pic img')];
+  const fer = src => src.replace(/\.(jpg|svg)$/, '-fer.$1');
+  picImgs.forEach(i => { i.dataset.road = i.getAttribute('src'); new Image().src = fer(i.dataset.road); });
+  const modeBtns = [...document.querySelectorAll('#mode button')];
+  const setMode = m => {
+    modeBtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === m)));
+    picImgs.forEach(i => {
+      const pick = () => m === 'rail' ? fer(i.dataset.road) : i.dataset.road; // dataset.road may change (Bridge Modeler plans)
+      if (i.getAttribute('src') === pick()) return;
+      i.classList.add('swap');
+      setTimeout(() => { i.src = pick(); i.classList.remove('swap'); }, 160);
+    });
+    try { localStorage.setItem('noa.ponts.voie', m); } catch (e) {}
+  };
+  modeBtns.forEach(b => b.addEventListener('click', () => setMode(b.dataset.v)));
+  try { if (localStorage.getItem('noa.ponts.voie') === 'rail') setMode('rail'); } catch (e) {}
+
+  const cards = [...document.querySelectorAll('.card')];
+  const q = document.getElementById('q');
+  const btn = document.getElementById('btn-filter');
+  const menu = document.getElementById('menu-filter');
+  const tag = document.getElementById('filter-tag');
+  const LABEL = { all: '', ba: 'BA', bp: 'BP' };
+  let material = 'all';
+  let family = '';           // Bridge Modeler: selected structural family ('' = none)
+  const familyMode = ['m1', 'm2', 'm3'].includes(new URLSearchParams(location.search).get('m')); // all three modules
+  const fams = [...document.querySelectorAll('.fam')];
+  const FAMNAME = { poutres: 'Pont à poutres', dalle: 'Pont-dalle', cadre: 'Pont-cadre fermé', portique: 'Pont-portique ouvert' };
+  menu.querySelectorAll('button').forEach(b => {
+    const m = b.dataset.m;
+    b.querySelector('em').textContent = m === 'all' ? cards.length : cards.filter(c => c.dataset.mat === m).length;
+  });
+  const apply = () => {
+    const term = q.value.trim().toLowerCase();
+    let shown = 0;
+    cards.forEach(c => {
+      c.hidden = !((material === 'all' || c.dataset.mat === material) && (!family || c.dataset.fam === family) && (!term || c.textContent.toLowerCase().includes(term)));
+      if (!c.hidden) shown++;
+    });
+    // family mode: the models stay folded until a family is chosen (a search or a filter shows them anyway)
+    const folded = familyMode && !family && !term && material === 'all';
+    document.getElementById('grid').hidden = folded;
+    document.getElementById('fam-bar').hidden = !family;
+    document.getElementById('fam-name').textContent = FAMNAME[family] || '';
+    fams.forEach(f => { const on = f.dataset.fam === family; f.classList.toggle('on', on); f.querySelector('.fam-go').setAttribute('aria-pressed', String(on)); f.querySelector('.fam-go span').textContent = on ? 'Modèles affichés' : 'Configurer le modèle'; f.querySelector('.fam-go use').setAttribute('href', on ? '#i-check' : '#i-arrow'); });
+    document.getElementById('none').hidden = folded || shown > 0;
+    document.getElementById('count').textContent = folded
+      ? '4 familles structurelles · 6 modèles standards'
+      : material === 'all' && !term && !family
+        ? (document.getElementById('count').dataset.base || '6 modèles standards disponibles')
+        : `${shown} modèle${shown > 1 ? 's' : ''} affiché${shown > 1 ? 's' : ''}`;
+    tag.hidden = !LABEL[material];
+    tag.textContent = LABEL[material];
+  };
+  const openMenu = open => { menu.hidden = !open; btn.setAttribute('aria-expanded', String(open)); };
+  btn.addEventListener('click', e => { e.stopPropagation(); openMenu(menu.hidden); });
+  menu.addEventListener('click', e => {
+    const b = e.target.closest('button[data-m]');
+    if (!b) return;
+    menu.querySelectorAll('button').forEach(o => o.setAttribute('aria-checked', String(o === b)));
+    material = b.dataset.m;
+    apply();
+    openMenu(false);
+  });
+  document.addEventListener('click', e => { if (!e.target.closest('.filter')) openMenu(false); });
+  addEventListener('keydown', e => { if (e.key === 'Escape') openMenu(false); });
+  q.addEventListener('input', apply);
+  if (familyMode) {
+    document.getElementById('fams').hidden = false;
+    const choose = f => {
+      family = family === f.dataset.fam ? '' : f.dataset.fam; // same family again: back to all families
+      apply();
+      if (family) document.getElementById('fam-bar').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    };
+    fams.forEach(f => {
+      f.tabIndex = 0;
+      f.addEventListener('click', () => choose(f));
+      f.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target === f) { e.preventDefault(); choose(f); } });
+    });
+    document.getElementById('fam-all').addEventListener('click', () => { family = ''; apply(); document.getElementById('fams').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+    apply();
+  }
+
+  // Ctrl+K -> search
+  addEventListener('keydown', e => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); q.focus(); q.select(); }
+    else if (e.key === 'Escape' && document.activeElement === q) { q.value = ''; apply(); q.blur(); }
+  });
+
+  // Logo "A" cycles through the three bridge types
+  const layers = [...document.querySelectorAll('.logo .a')];
+  let cur = 0, z = 1;
+  setInterval(() => {
+    const prev = cur;
+    cur = (cur + 1) % layers.length;
+    layers[cur].style.zIndex = ++z;
+    layers[cur].classList.add('on');
+    setTimeout(() => layers[prev].classList.remove('on'), 950);
+  }, 5000);
+
+})();
+</script>
+<script>
+/* Module lancé depuis l'accueil (?m=m1|m2|m3) : même catalogue, fil d'Ariane et étiquette du module */
+(() => {
+  const M = { m1: ['Bridge Modeler', 'MODÉLISATION 3D & PLANS'], m2: ['Bridge Engine', 'CALCULS AUTOMATIQUES'], m3: ['Bridge Rebar', 'FERRAILLAGE'] };
+  const id = new URLSearchParams(location.search).get('m'), mod = M[id];
+  if (!mod) return;
+  // module page: dark green top bar, with the light-on-dark logo
+  document.documentElement.classList.add('mod-bar');
+  document.querySelectorAll('.top .logo img').forEach(im => { im.src = im.getAttribute('src').replace(/(\d)\.svg$/, '$1-dark.svg'); });
+  const c = document.getElementById('crumb-mod'), k = document.getElementById('kicker');
+  c.textContent = mod[0]; c.href = 'ponts-types.html?m=' + id;
+  k.lastChild.textContent = mod[1];
+  // page title + information band (M1 and M3 share the same band; only the texts differ)
+  const BAND = {
+    m1: { page: "Modèles types d'ouvrages d'art", search: 'Rechercher un ouvrage ou un modèle…' },
+    m2: { page: "Calcul des ouvrages d'art", tag: 'M2 · BRIDGE ENGINE', dom: 'CALCULS AUTOMATIQUES & DIMENSIONNEMENT',
+          title: "Calcul et dimensionnement structurel des ouvrages d'art",
+          desc: "Définissez les charges appliquées à vos ouvrages, analysez leur comportement structurel et générez automatiquement vos notes de calcul.",
+          count: '4 familles structurelles · 6 modèles standards', facts: ['Calculs automatisés & RDM', 'ELU / ELS', 'Notes de calcul'] },
+    m3: { page: "Ferraillage des ouvrages d'art", tag: 'M3 · BRIDGE REBAR', dom: 'FERRAILLAGE & DISPOSITIONS CONSTRUCTIVES',
+          title: "Étude et dimensionnement du ferraillage des ouvrages d'art",
+          desc: "Configurez les dispositions d'armatures de vos ouvrages, visualisez les sections de ferraillage et générez automatiquement vos plans techniques.",
+          count: '4 familles structurelles · 6 modèles standards', facts: ['Plans de ferraillage', 'Coupes techniques', 'Exportation des plans'] },
+  }[id];
+  const page = BAND ? BAND.page : 'Tabliers de ponts types';
+  document.getElementById('page-title').textContent = page;
+  document.getElementById('crumb-page').textContent = page;
+  if (BAND && BAND.search) document.getElementById('q').placeholder = BAND.search;
+  document.title = `NOA · ${mod[0]} — ${page}`;
+  if (BAND) { // the page title sits on the right of the band
+    if (BAND.tag) {
+      document.getElementById('mb-tag').textContent = BAND.tag;
+      document.getElementById('mb-dom').textContent = BAND.dom;
+      document.getElementById('mb-title').textContent = BAND.title;
+      document.getElementById('mb-desc').textContent = BAND.desc;
+    }
+    if (BAND.count) {
+      const n = document.getElementById('count'), lead = n.parentElement;
+      n.dataset.base = n.textContent = BAND.count;
+      while (n.nextSibling) n.nextSibling.remove();
+      BAND.facts.forEach(f => lead.append(document.createElement('i'), f));
+    }
+    document.getElementById('mband').hidden = false;
+    document.getElementById('mb-slot').append(document.getElementById('head-t'));
+    document.getElementById('head').classList.add('no-title');
+  }
+  if (id === 'm1' || id === 'm3') { // name + 3D view + plan (M1: AutoCAD section, M3: reinforcement drawing)
+    const dir = id === 'm1' ? 'cad/' : 'cad/ferr/';
+    document.documentElement.classList.add('pt-m1');
+    const rail = !!document.querySelector('#mode [data-v=rail][aria-pressed=true]');
+    document.querySelectorAll('.sec img').forEach(img => {
+      const road = img.dataset.road = (img.dataset.road || img.getAttribute('src')).replace(/([a-z]+)-coupe\.jpg$/, dir + '$1.svg');
+      img.src = rail ? road.replace(/\.svg$/, '-fer.svg') : road;
+      new Image().src = road.replace(/\.svg$/, '-fer.svg');
+      img.alt = img.alt.replace('Coupe transversale', id === 'm1' ? 'Plan AutoCAD — coupe transversale' : 'Plan de ferraillage — coupe transversale');
+    });
+    if (id === 'm3') document.querySelectorAll('.fam-pic img:last-child').forEach(img => { // families: reinforcement drawings
+      const road = img.dataset.road = (img.dataset.road || img.getAttribute('src')).replace('cad/fam/', 'cad/ferr/fam/');
+      img.src = rail ? road.replace(/\.svg$/, '-fer.svg') : road;
+      new Image().src = road.replace(/\.svg$/, '-fer.svg');
+      img.alt = img.alt.replace('coupe transversale', 'plan de ferraillage');
+    });
+  }
+  if (id === 'm2') { // families: the M2 sections already used by the models (same model as the 3D view)
+    const rail = !!document.querySelector('#mode [data-v=rail][aria-pressed=true]');
+    const SEC = { poutres: 'vipp', dalle: 'psida', cadre: 'picf', portique: 'pipo' };
+    document.querySelectorAll('.fam').forEach(f => {
+      const img = f.querySelector('.fam-pic img:last-child');
+      const road = img.dataset.road = `img/ponts/${SEC[f.dataset.fam]}-coupe.jpg`;
+      img.src = rail ? road.replace(/\.jpg$/, '-fer.jpg') : road;
+      new Image().src = road.replace(/\.jpg$/, '-fer.jpg');
+    });
+  }
+  document.querySelectorAll('a.open[data-soon]').forEach(a => { a.dataset.soon = a.dataset.soon.replace(' : module de calcul', ` : ${mod[0]}`); });
+})();
+</script>
+<script src="navigation.js"></script>
+<script src="accueil.js"></script>
+<script src="bridge.js"></script>
+</body>
+</html>

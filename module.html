@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NOA · Bridge Engineering</title>
+<link rel="stylesheet" href="ruban.css">
+<link rel="stylesheet" href="navigation.css">
+</head>
+<body>
+<!-- Page unique pour tous les modules : module.html?m=handbag, module.html?m=formation...
+     modules-ui.js décrit les rubans et les écrans ; ruban.js les affiche ; bridge.js relie à Python. -->
+<header class="top">
+  <button type="button" class="burger" id="burger" aria-expanded="false" title="Menu" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><line class="l1" x1="4" y1="6" x2="20" y2="6"/><line class="l2" x1="4" y1="12" x2="20" y2="12"/><line class="l3" x1="4" y1="18" x2="20" y2="18"/></svg></button>
+  <a class="brand" href="index.html" title="Accueil"><span class="logo"><img class="base" src="img/logo/1.svg" alt="NOA"><img class="a on" src="img/logo/1.svg" alt="" aria-hidden="true"><img class="a" src="img/logo/2.svg" alt="" aria-hidden="true"><img class="a" src="img/logo/3.svg" alt="" aria-hidden="true"></span></a>
+  <div class="quick" id="quick"></div>
+  <nav class="crumbs" id="crumbs" aria-label="Fil d'Ariane"></nav>
+  <label class="search"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.500-3.500"/></svg>
+    <input id="q" type="search" placeholder="Rechercher une commande de ce module…" autocomplete="off"><kbd>Ctrl K</kbd><div id="hits" class="pop" hidden></div></label>
+  <div class="top-actions" id="top-actions"></div>
+</header>
+<aside class="side" id="side"></aside>
+<div class="tabs" id="tabs" role="tablist" aria-label="Ruban"></div>
+<div class="rib" id="rib" role="toolbar" aria-label="Outils"></div>
+<div class="work"><aside class="pane" id="nav" aria-label="Navigation"></aside><main class="desk" id="main"></main><aside class="pane r" id="props" aria-label="Propriétés"></aside></div>
+<div class="back" id="back" hidden></div>
+<footer class="status" id="status"></footer>
+<div class="pop" id="menu" hidden></div>
+<dialog class="modal" id="dlg-study"><form method="dialog" id="form-study" novalidate>
+  <h3><span class="mi"><svg class="i" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M12 12v6M9 15h6"/></svg></span>Nouvelle étude</h3>
+  <div class="two"><label>Code ouvrage<input class="x" name="code" placeholder="OA-08" autocomplete="off"></label><label>Phase<select class="x" name="phase"><option>APS</option><option>APD</option><option>EXE</option></select></label></div>
+  <label>Désignation<input class="x" name="name" placeholder="Pont sur Oued …" autocomplete="off"></label>
+  <label>Type d'ouvrage<select class="x" name="type"><option>VIPP</option><option>PPBA</option><option>PSI-DA</option><option>PSI-DP</option><option>PICF</option><option>PIPO</option><option>Autre</option></select></label>
+  <p class="err" id="study-err"></p>
+  <div class="foot"><button type="button" class="btn" id="study-cancel">Annuler</button><button type="submit" class="btn primary">Créer l'étude</button></div>
+</form></dialog>
+<button id="app-new" data-action="study.new" hidden></button><button id="app-open" data-action="study.open" hidden></button>
+<div id="toasts" aria-live="polite"></div>
+<script src="modules-ui.js"></script>
+<script src="ruban.js"></script>
+<script src="navigation.js"></script>
+<script src="accueil.js"></script>
+<script src="bridge.js"></script>
+</body>
+</html>

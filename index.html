@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<script>document.documentElement.className += ' st-hero st-mods';</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NOA · Bridge Engineering — Centre de démarrage</title>
+<style>
+*{box-sizing:border-box}
+:root{
+  --g:#17994a;--g6:#12823d;--g50:#eef8f2;--g100:#d8f0e1;
+  --ink:#18221c;--ink2:#3b4741;--mut:#6f7b75;--line:#e3e8e5;--line2:#eef1ef;
+  --bg:#f3f5f4;--side:#0e5a2c;--amber:#a5640a;--amberbg:#fdf3e1;
+  --r:8px;
+  font-family:"Segoe UI",Inter,system-ui,-apple-system,sans-serif;font-size:13px;color:var(--ink)
+}
+html,body{height:100%;margin:0}
+body{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:46px minmax(0,1fr) 28px;
+  grid-template-areas:"top" "main" "status";background:var(--bg);overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--g);outline-offset:1px}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,p{margin:0}
+[hidden]{display:none!important}
+.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* ---------- Top bar ---------- */
+.top{grid-area:top;display:flex;align-items:center;gap:16px;padding-left:10px;background:#fff;border-bottom:1px solid var(--line);min-width:0;position:relative;z-index:46}
+.crumbs{display:flex;align-items:center;gap:8px;padding-left:16px;border-left:1px solid var(--line);color:var(--mut);white-space:nowrap}
+.crumbs a:hover{color:var(--ink)}
+.crumbs b{font-weight:500;color:var(--ink)}
+.saved{display:inline-flex;align-items:center;gap:4px;margin-left:4px;color:var(--g6);font-size:12px}
+.saved .i{width:15px;height:15px}
+.search{margin:0 auto;display:flex;align-items:center;gap:8px;width:min(560px,36vw);height:30px;padding:0 6px 0 10px;
+  border:1px solid var(--line);border-radius:6px;background:#f7f9f8;color:var(--mut);cursor:text}
+.search:focus-within{border-color:var(--g);background:#fff;box-shadow:0 0 0 3px var(--g100)}
+.search .i{width:16px;height:16px}
+.search input{flex:1;min-width:0;border:0;outline:0;background:none;font:inherit;color:var(--ink)}
+kbd{font:11px/1 "Segoe UI",sans-serif;padding:3px 5px;border:1px solid var(--line);border-radius:4px;background:#fff;color:var(--mut)}
+.top-actions{display:flex;align-items:center;gap:4px;height:100%;flex:none}
+.ib{position:relative;display:grid;place-items:center;width:30px;height:30px;border:0;border-radius:6px;background:none;color:var(--ink2)}
+.ib:hover{background:var(--bg)}
+.ib.dot::after{content:"";position:absolute;top:5px;right:6px;width:6px;height:6px;border-radius:50%;background:var(--g);box-shadow:0 0 0 2px #fff}
+.avatar{display:grid;place-items:center;width:28px;height:28px;margin:0 12px 0 6px;border-radius:50%;background:var(--g);color:#fff;font-size:11px;font-weight:700}
+.win{display:flex;height:100%}
+.win button{display:grid;place-items:center;width:46px;height:100%;border:0;background:none;color:var(--ink2)}
+.win button:hover{background:var(--bg)}
+.win button.x:hover{background:#e81123;color:#fff}
+.win .i{width:16px;height:16px;stroke-width:1.3}
+
+/* ---------- Top bar: dark green, as on the module pages ---------- */
+.top{background:#0d4a2b;border-bottom-color:#0a3d23;color:#fff}
+.top .brand,.top .brand-name{color:#fff}
+.top .burger{color:rgba(255,255,255,.9)}
+.top .burger:hover{background:rgba(255,255,255,.12);color:#fff}
+.top .burger[aria-expanded=true]{background:rgba(255,255,255,.2);color:#fff}
+.top .crumbs{border-left-color:rgba(255,255,255,.22);color:rgba(255,255,255,.72)}
+.top .crumbs a:hover,.top .crumbs b{color:#fff}
+.top .saved{color:#7ee2a6}
+.top .search{border-color:rgba(255,255,255,.22);background:rgba(255,255,255,.1);color:rgba(255,255,255,.75)}
+.top .search input{color:#fff}
+.top .search input::placeholder{color:rgba(255,255,255,.68)}
+.top .search:focus-within{border-color:#fff;background:#fff;color:var(--mut);box-shadow:0 0 0 3px rgba(255,255,255,.25)}
+.top .search:focus-within input{color:var(--ink)}
+.top .search:focus-within input::placeholder{color:var(--mut)}
+.top kbd{border-color:rgba(255,255,255,.3);background:transparent;color:rgba(255,255,255,.75)}
+.top .ib{color:rgba(255,255,255,.88)}
+.top .ib:hover{background:rgba(255,255,255,.12);color:#fff}
+.top .ib.dot::after{background:#4fd88a;box-shadow:0 0 0 2px #0d4a2b}
+.top .avatar{background:#fff;color:#0d4a2b}
+.top .win button{color:rgba(255,255,255,.85)}
+.top .win button:hover{background:rgba(255,255,255,.12);color:#fff}
+.top .win button.x:hover{background:#e81123;color:#fff}
+.top :focus-visible{outline-color:#fff}
+
+/* ---------- Main: full width, one column of sections ---------- */
+.main{grid-area:main;overflow:auto;display:flex;flex-direction:column;gap:12px;padding:14px 28px 20px;min-width:0}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r)}
+
+/* Compact hero: NOA logo + actions on the left, the animated bridge on the right */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(380px,34%);min-height:200px;overflow:hidden;flex:none}
+.hero-text{display:flex;align-items:center;gap:30px;padding:22px 28px}
+.hero-brand{display:flex;flex-direction:column;align-items:flex-start;flex:none}
+.tag{margin-top:10px;font-size:13px;font-weight:700;letter-spacing:.26em}
+.sub{margin-top:5px;color:var(--ink2)}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.btn{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 14px;border:1px solid var(--line);border-radius:6px;background:#fff;font-size:13px;font-weight:500;white-space:nowrap;transition:border-color .15s,background .15s}
+.btn .i{width:16px;height:16px}
+.btn:hover{border-color:#c4cfc8;background:#fafbfa}
+.btn.primary{background:var(--g);border-color:var(--g);color:#fff}
+.btn.primary:hover{background:var(--g6);border-color:var(--g6)}
+.btn.sm{height:30px;padding:0 11px;font-size:12.5px}
+.btn.sm .i{width:15px;height:15px}
+.hero-art{position:relative;min-height:200px;background:#0c5230}
+/* Quick links in the white space of the hero: recent studies / team activity */
+.hero-links{display:flex;flex-direction:column;justify-content:center;gap:10px;padding:22px 24px 22px 0}
+.hl{display:flex;align-items:center;gap:12px;width:250px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:#fff;transition:border-color .15s,box-shadow .15s,transform .1s}
+.hl:hover{border-color:#bfe3cc;box-shadow:0 2px 8px rgba(23,153,74,.1)}
+.hl:active{transform:translateY(1px)}
+.hl:focus-visible{outline:2px solid var(--g);outline-offset:2px}
+.hl-i{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:8px;background:var(--g50);color:var(--g6)}
+.hl-i .i{width:19px;height:19px}
+.hl-t{display:flex;flex-direction:column;min-width:0;flex:1}
+.hl-t b{white-space:nowrap;font-size:13px;font-weight:600;color:var(--ink)}
+.hl-t small{margin-top:1px;font-size:11.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hl-a{flex:none;width:15px;height:15px;color:var(--mut);transition:transform .15s,color .15s}
+.hl:hover .hl-a{color:var(--g6);transform:translateX(2px)}
+.flash{animation:flash 1.2s ease}
+@keyframes flash{0%,40%{box-shadow:0 0 0 3px rgba(23,153,74,.35)}100%{box-shadow:0 0 0 0 rgba(23,153,74,0)}}
+.hero-art svg{position:absolute;inset:0;display:block;width:100%;height:100%}
+/* Greeting next to the logo (no longer over the illustration) */
+.greet{align-self:stretch;display:flex;flex-direction:column;justify-content:center;padding-left:30px;border-left:1px solid var(--line)}
+.greet h2{margin:0;font-size:22px;font-weight:600;letter-spacing:-.01em;color:var(--ink)}
+.greet p{margin:5px 0 0;font-size:13px;color:var(--mut)}
+.greet .actions{margin-top:16px}
+
+/* Bridge groups in the hero: fade + draw-on */
+.br{opacity:0;transition:opacity .5s ease}
+.br.on{opacity:1}
+.br .draw{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 0s .5s}
+.br.on .draw{stroke-dashoffset:0;transition:stroke-dashoffset 1.5s cubic-bezier(.55,0,.25,1) var(--d,0s)}
+.br .grow{transform-box:fill-box;transform-origin:50% 100%;transform:scaleY(0);transition:transform 0s .5s}
+.br.on .grow{transform:scaleY(1);transition:transform .8s cubic-bezier(.2,.8,.2,1) var(--d,0s)}
+@media (prefers-reduced-motion:reduce){
+  .br,.br .draw,.br .grow{transition:opacity .3s!important;transform:none!important;stroke-dashoffset:0!important}
+}
+
+/* Section titles */
+.sec-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:4px 0 10px}
+.sec-head h2{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:700;letter-spacing:-.01em;color:var(--ink)}
+.sec-head h2::before{content:"";width:4px;height:20px;border-radius:2px;background:var(--g)}
+.sec-head span{font-size:12px;color:var(--mut)}
+
+/* ---------- Modules M1 / M2 / M3: short cards, details on selection ---------- */
+.modules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.mod{position:relative;display:flex;flex-direction:column;min-width:0;overflow:hidden;background:#fff;border:1px solid var(--line);border-radius:var(--r);
+  cursor:pointer;transition:border-color .18s,box-shadow .18s}
+.mod:hover{border-color:#9fd5b3;box-shadow:0 10px 24px -14px rgba(18,130,61,.5),0 2px 6px rgba(20,40,30,.05)}
+.mod.open{border-color:var(--g);box-shadow:0 0 0 3px var(--g100)}
+.mod:focus-visible{outline:2px solid var(--g);outline-offset:2px}
+.mod-art{position:relative;flex:none;height:190px;padding:6px 14px;background:#fff;border-bottom:1px solid var(--line2)}
+.mod-art svg{display:block;width:100%;height:100%}
+.mod-b{display:flex;flex:1;flex-direction:column;gap:4px;min-width:0;padding:12px 18px 14px}
+.mod-h{display:flex;align-items:center;gap:8px;min-width:0}
+.badge{flex:none;padding:1px 6px;border-radius:4px;background:var(--g50);color:var(--g6);font-size:10.5px;font-weight:700;letter-spacing:.08em}
+.mod h3{overflow:hidden;font-size:14px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;line-height:1.25;white-space:nowrap;text-overflow:ellipsis}
+.mod-sub{color:var(--g6);font-size:12px;font-weight:600;line-height:1.35}
+.mod-f{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:10px}
+.det{display:inline-flex;align-items:center;gap:4px;padding:0;border:0;background:none;color:var(--mut);font:inherit;font-size:12px;cursor:pointer}
+.det:hover{color:var(--g6)}
+.det .i{width:13px;height:13px;transition:transform .15s}
+.launch{display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 14px 0 16px;border:1px solid var(--g6);border-radius:7px;background:linear-gradient(180deg,#1aa352,var(--g));color:#fff;font-size:12.5px;font-weight:600;letter-spacing:.01em;white-space:nowrap;
+  box-shadow:0 1px 2px rgba(16,40,26,.18),inset 0 1px 0 rgba(255,255,255,.14);transition:background .18s,box-shadow .18s,transform .12s}
+.launch:hover{background:linear-gradient(180deg,var(--g),var(--g6));box-shadow:0 4px 12px rgba(23,153,74,.28),inset 0 1px 0 rgba(255,255,255,.12)}
+.launch:active{transform:translateY(1px) scale(.98);box-shadow:0 1px 2px rgba(16,40,26,.2)}
+.launch:focus-visible{outline:2px solid var(--g);outline-offset:2px}
+.launch .i{width:14px;height:14px;stroke-width:2.2;opacity:.9;transition:transform .18s}
+.launch:hover .i{transform:translateX(3px)}
+/* details panel: slides over the card when the card is selected */
+.mod-x{position:absolute;inset:0;display:flex;flex-direction:column;gap:6px;padding:12px 16px;background:#fff;opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .18s,transform .18s,visibility 0s .18s;cursor:default}
+.mod.open .mod-x{opacity:1;visibility:visible;transform:none;transition:opacity .18s,transform .18s}
+.mod-xh{display:flex;align-items:center;gap:8px}
+.mod-xh b{flex:1;overflow:hidden;font-size:12.5px;text-transform:uppercase;letter-spacing:.05em;white-space:nowrap;text-overflow:ellipsis}
+.mod-l{display:grid;flex:1;gap:4px;align-content:start;margin:0;padding:0;list-style:none}
+.mod-l li{position:relative;overflow:hidden;padding-left:14px;color:var(--ink2);font-size:12.3px;line-height:1.4;white-space:nowrap;text-overflow:ellipsis}
+.mod-l li::before{content:"";position:absolute;left:2px;top:.5em;width:6px;height:6px;border-radius:2px;background:var(--g)}
+.mod-x .mod-f{margin-top:0;padding-top:0}
+
+.pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:11.5px;font-weight:500;line-height:1.5;white-space:nowrap}
+.pill.green{background:var(--g50);color:var(--g6)}
+.pill.amber{background:var(--amberbg);color:var(--amber)}
+.pill.gray{background:#f1f3f2;color:var(--mut)}
+
+/* ---------- Lower zone: studies (wide) + team activity side by side, same height, down to the bottom ---------- */
+.lower{display:grid;grid-template-columns:minmax(0,1fr) 400px;grid-template-rows:minmax(340px,1fr);gap:22px;flex:1 0 auto}
+.lower>.card{display:flex;flex-direction:column;min-width:0;overflow:hidden}
+.lower.is-empty{grid-template-rows:minmax(260px,1fr)}
+.lower.is-empty .studies{min-height:0}
+
+/* Shared card header: same height, title, spacing for every dashboard card */
+.card-h{display:flex;align-items:center;gap:12px;min-height:54px;padding:10px 18px;border-bottom:1px solid var(--line2)}
+.card-h h2{font-size:15px;font-weight:600;white-space:nowrap}
+.card-h .sp{flex:1}
+
+/* ---------- Recent studies ---------- */
+.seg{display:flex;gap:2px;padding:3px;border:1px solid var(--line);border-radius:7px;background:#f6f8f7}
+.seg button{display:inline-flex;align-items:center;gap:7px;height:26px;padding:0 12px;border:0;border-radius:5px;background:none;color:var(--ink2);font-size:12.5px;transition:background .15s,color .15s}
+.seg button:hover{color:var(--ink)}
+.seg button.on{background:#fff;color:var(--g6);font-weight:600;box-shadow:0 1px 2px rgba(16,40,26,.10),0 0 0 1px var(--line)}
+.seg em{min-width:20px;padding:0 6px;border-radius:999px;background:#e9edeb;color:var(--mut);font-style:normal;font-size:11px;font-weight:600;line-height:17px;text-align:center}
+.seg button.on em{background:var(--g50);color:var(--g6)}
+.tbl{flex:1;overflow:auto}
+table{width:100%;border-collapse:collapse}
+th{position:sticky;top:0;z-index:1;padding:10px 14px;text-align:left;font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--mut);background:#fafbfa;border-bottom:1px solid var(--line2);white-space:nowrap}
+th:first-child,td:first-child{padding-left:18px}
+th:last-child,td:last-child{padding-right:18px;text-align:right}
+td{padding:12px 14px;border-bottom:1px solid var(--line2);white-space:nowrap;vertical-align:middle;color:var(--ink2)}
+tbody tr{cursor:pointer;transition:background .12s}
+tbody tr:hover td{background:#f7fbf8}
+tbody tr:hover .ot b{color:var(--g6)}
+tbody tr:focus-visible{outline:2px solid var(--g);outline-offset:-2px}
+tbody tr:focus-visible td{background:#f7fbf8}
+.c-ow{width:100%;max-width:0} /* the name column gives way (ellipsis) so the table always fits its card */
+td.c-th{width:1%;padding-top:10px;padding-bottom:10px}
+.thumb{position:relative;display:grid;place-items:center;width:clamp(150px,11vw,230px);aspect-ratio:520/292;border:1px solid var(--line);border-radius:8px;background:#FAFAF8;overflow:hidden}
+.thumb img{display:block;width:100%;height:100%;object-fit:contain}
+.thumb.ph0 .i{width:34px;height:34px;color:#b9c2be}
+.mb{position:absolute;top:6px;left:6px;padding:1px 6px;border-radius:4px;font-style:normal;font-size:10.5px;font-weight:700;letter-spacing:.03em;line-height:16px}
+.mb.m1{background:#E6F1FB;color:#0C447C}
+.mb.m2{background:#EEEDFE;color:#3C3489}
+.mb.m3{background:#FAECE7;color:#712B13}
+.ot{display:flex;flex-direction:column;gap:3px;min-width:0}
+.ot b{overflow:hidden;text-overflow:ellipsis;font-size:14px;font-weight:600;color:var(--ink);transition:color .12s}
+.ot small{overflow:hidden;text-overflow:ellipsis;font-size:12.5px;color:var(--mut)}
+.tp{display:inline-block;padding:2px 10px;border:1px solid var(--line);border-radius:999px;font-size:12px;color:var(--ink2);background:#fafbfa}
+.pha{display:flex;align-items:center;gap:9px}
+.ph{display:inline-block;min-width:38px;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:600;text-align:center;background:#f1f3f2;color:#5b6661}
+.ph.apd{background:#E6F1FB;color:#0C447C}
+.ph.exe{background:var(--g50);color:var(--g6)}
+.prog{display:inline-block;width:min(90px,6vw);height:5px;border-radius:3px;background:#e9edeb;overflow:hidden}
+.prog i{display:block;height:100%;border-radius:3px;background:var(--g6)}
+.pct{min-width:34px;font-size:12px;font-variant-numeric:tabular-nums;color:var(--mut)}
+.md{display:inline-flex;flex-direction:column;align-items:flex-end;gap:2px}
+.md b{font-weight:500;color:var(--ink2)}
+.md small{font-size:12px;color:var(--mut)}
+tr.gone td{color:var(--mut)}
+tr.gone .thumb,tr.gone .ot,tr.gone .tp,tr.gone .pha{opacity:.5}
+tr.gone .md b{color:#b3261e}
+.muted{color:var(--mut)}
+.none{display:grid;justify-items:center;gap:4px;padding:40px 16px;text-align:center;color:var(--mut)}
+.none b{color:var(--ink);font-weight:600}
+.empty td{padding:40px 12px;text-align:center!important;color:var(--mut);white-space:normal;cursor:default}
+.empty:hover td{background:none}
+.empty b{display:block;margin-bottom:4px;color:var(--ink);font-weight:600}
+
+/* ---------- Team activity ---------- */
+.feed{list-style:none;margin:0;padding:0}
+.feed li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:start;gap:12px;padding:13px 18px;border-bottom:1px solid var(--line2)}
+.feed li:last-child{border-bottom:0}
+.av{display:grid;place-items:center;flex:none;width:32px;height:32px;border-radius:50%;background:var(--g);color:#fff;font-size:11px;font-weight:700}
+.av.d{background:#0f6531}
+.av.s{background:#0b4f26}
+.feed p{font-size:12.5px;line-height:1.5;color:var(--ink2)}
+.feed p b{color:var(--ink);font-weight:600}
+.feed .ref{padding:0 5px;border-radius:4px;background:var(--g50);color:var(--g6);font-weight:600;white-space:nowrap}
+.feed small{display:block;margin-top:3px;font-size:11.5px;color:var(--mut)}
+.feed time{font-size:11.5px;font-variant-numeric:tabular-nums;color:var(--mut);padding-top:1px}
+
+/* ---------- Status bar ---------- */
+.status{grid-area:status;display:flex;align-items:center;gap:20px;padding:0 14px;background:var(--side);color:#cfe9d8;font-size:11.5px;white-space:nowrap;overflow:hidden}
+.status span{display:inline-flex;align-items:center;gap:6px}
+.status b{color:#fff;font-weight:600}
+.status .i{width:13px;height:13px}
+.status .ok{color:#3ccf73}
+.led{width:7px;height:7px;border-radius:50%;background:#3ccf73;box-shadow:0 0 0 3px rgba(60,207,115,.18)}
+.sp{flex:1}
+
+/* ---------- Desktop app: dialog, toasts ---------- */
+dialog.modal{width:min(520px,92vw);padding:0;border:1px solid var(--line);border-radius:10px;color:var(--ink);box-shadow:0 24px 60px rgba(10,30,18,.25)}
+dialog.modal::backdrop{background:rgba(12,24,17,.45)}
+.modal form{display:grid;gap:14px;padding:20px 22px 18px}
+.modal h3{display:flex;align-items:center;gap:10px;margin:0 0 2px;font-size:16px}
+.modal .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.modal label{display:grid;gap:5px;font-size:12px;font-weight:600;color:var(--ink2)}
+.modal input,.modal select{height:34px;padding:0 10px;border:1px solid var(--line);border-radius:6px;font:inherit;color:var(--ink);background:#fff}
+.modal input:focus,.modal select:focus{outline:0;border-color:var(--g);box-shadow:0 0 0 3px var(--g100)}
+.modal .err{min-height:16px;margin:0;color:#c0392b;font-size:12px}
+.modal .foot{display:flex;justify-content:flex-end;gap:8px}
+#toasts{position:fixed;right:18px;bottom:40px;z-index:50;display:grid;gap:8px;pointer-events:none}
+.toast{display:flex;align-items:flex-start;gap:10px;max-width:420px;padding:11px 14px;border-radius:8px;background:#1b201d;color:#e8efe9;
+  font-size:12.5px;line-height:1.45;box-shadow:0 10px 30px rgba(0,0,0,.25);animation:toast-in .25s ease;pointer-events:auto}
+.toast::before{content:"";flex:none;width:8px;height:8px;margin-top:5px;border-radius:50%;background:#3ccf73}
+.toast.error::before{background:#ff6b5b}
+.toast.warn::before{background:#f5b041}
+.toast.out{opacity:0;transform:translateY(6px);transition:.25s}
+@keyframes toast-in{from{opacity:0;transform:translateY(8px)}}
+
+/* ---------- Smaller windows ---------- */
+@media (max-width:1500px){
+  .hero{grid-template-columns:minmax(0,1fr) auto minmax(260px,26%)}
+  .hl{width:228px}
+  .hero-text{gap:24px}
+  .greet{padding-left:24px}
+  .lower{grid-template-columns:minmax(0,1fr) 350px}
+  th,td{padding-left:9px;padding-right:9px}
+}
+@media (max-width:1300px){
+  .crumbs{display:none}
+  .main{padding:14px 20px 20px}
+  .hero{grid-template-columns:minmax(0,1fr) auto 240px}
+  .hl{width:226px}
+  .lower{grid-template-columns:minmax(0,1fr) 320px;gap:18px}
+  .prog{display:none}
+}
+@media (max-width:1120px){
+  .hero{grid-template-columns:1fr}
+  .hero-art{min-height:130px}
+  .hero-links{flex-direction:row;flex-wrap:wrap;padding:0 28px 18px}
+  .hl{width:auto;flex:1 1 220px}
+  .lower{grid-template-columns:minmax(0,1fr);grid-template-rows:auto}
+  .studies{min-height:320px}
+  .status .hide-sm{display:none}
+}
+@media (max-width:1240px){
+  .hero{grid-template-columns:1fr}
+  .hero-art{min-height:130px}
+  .hero-links{flex-direction:row;flex-wrap:wrap;padding:0 28px 18px}
+  .hl{width:auto;flex:1 1 220px}
+}
+@media (max-width:1180px){.modules{grid-template-columns:1fr;gap:12px}.mod{display:grid;grid-template-columns:420px minmax(0,1fr)}.mod-art{height:220px;border-bottom:0;border-right:1px solid var(--line2)}}
+@media (max-width:760px){.mod{display:flex}.mod-art{height:190px;border-right:0;border-bottom:1px solid var(--line2)}}
+/* Start-up: heavy drawings are painted a few frames after the page shows (no freeze on the first frame) */
+.hero-art svg,.mod-art svg{transition:opacity .3s ease}
+.st-hero .hero-art svg,.st-mods .mod-art svg{visibility:hidden;opacity:0}
+</style>
+<link rel="stylesheet" href="navigation.css">
+</head>
+<body>
+
+<!-- Icon sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M10 3.5 11.7 8.3 16.5 10 11.7 11.7 10 16.5 8.3 11.7 3.5 10 8.3 8.3z"/><path d="M18 14.5l.8 1.7 1.7.8-1.7.8-.8 1.7-.8-1.7-1.7-.8 1.7-.8z"/><path d="M18 3v3M16.5 4.5h3"/></symbol>
+  <symbol id="i-bridge" viewBox="0 0 24 24"><path d="M2 8h20"/><path d="M4 8v12M20 8v12"/><path d="M7 20a5 5 0 0 1 10 0"/><path d="M9 8v6M12 8v5M15 8v6"/></symbol>
+  <symbol id="i-plan" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/><path d="M13 13h4M13 17h4"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 13h18M11 13v2h2v-2"/></symbol>
+  <symbol id="i-lib" viewBox="0 0 24 24"><path d="M4 4v16M8 4v16"/><path d="m12 4.5 3.8 15.5"/><path d="M18 4h2v16h-2z"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18"/></symbol>
+  <symbol id="i-cap" viewBox="0 0 24 24"><path d="M22 9 12 4 2 9l10 5z"/><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/><path d="M22 9v6"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14"/><path d="M12 17h.01"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><path d="M12 12v6M9 15h6"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 19V6a1 1 0 0 1 1-1h5l2 2h8a1 1 0 0 1 1 1v2"/><path d="M3 19l2.6-7.3A1 1 0 0 1 6.5 11H21l-2.7 7.3a1 1 0 0 1-.9.7z"/></symbol>
+  <symbol id="i-filter" viewBox="0 0 24 24"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1.5"/><path d="M10 10h4v4h-4z"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h14v14H6a2 2 0 0 0-2 2 2 2 0 0 0 2 2h14"/></symbol>
+  <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M16 3l5 5L8 21H3v-5z"/><path d="m13 6 5 5"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="12" rx="1"/><path d="M12 6v12"/></symbol>
+  <symbol id="i-min" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="i-max" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M15.5 4.6a3.5 3.5 0 0 1 0 6.8"/><path d="M18 14.2a6.5 6.5 0 0 1 3.5 5.8"/></symbol>
+</svg>
+
+<!-- ================= TOP BAR ================= -->
+<header class="top">
+  <button type="button" class="burger" id="burger" aria-expanded="false" title="Menu" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><line class="l1" x1="4" y1="6" x2="20" y2="6"/><line class="l2" x1="4" y1="12" x2="20" y2="12"/><line class="l3" x1="4" y1="18" x2="20" y2="18"/></svg></button>
+  <div class="brand"><span class="logo" style="--h:28px"><img class="base" src="img/logo/1-dark.svg" alt="NOA"><img class="a on" src="img/logo/1-dark.svg" alt="" aria-hidden="true"><img class="a" src="img/logo/2-dark.svg" alt="" aria-hidden="true"><img class="a" src="img/logo/3-dark.svg" alt="" aria-hidden="true"></span><span class="brand-name">BRIDGE ENGINEERING</span></div>
+  <nav class="crumbs" aria-label="Fil d'Ariane">
+    <a href="#">Accueil</a><span>/</span><b>Centre de démarrage</b>
+    <span class="saved"><svg class="i"><use href="#i-check"/></svg>Enregistré</span>
+  </nav>
+  <label class="search">
+    <svg class="i"><use href="#i-search"/></svg>
+    <input id="q" type="search" placeholder="Rechercher une commande, un ouvrage, une norme…" autocomplete="off">
+    <kbd>Ctrl K</kbd>
+  </label>
+  <div class="top-actions">
+    <button class="ib" title="Actualiser" data-action="ui.refresh"><svg class="i"><use href="#i-refresh"/></svg></button>
+    <button class="ib dot" title="Notifications"><svg class="i"><use href="#i-bell"/></svg></button>
+    <button class="ib" title="Aide"><svg class="i"><use href="#i-help"/></svg></button>
+    <span class="avatar" title="Mon compte">MC</span>
+    <div class="win">
+      <button title="Réduire" data-action="window.minimize"><svg class="i"><use href="#i-min"/></svg></button>
+      <button title="Agrandir" data-action="window.toggleMaximize" id="btn-max"><svg class="i"><use href="#i-max"/></svg></button>
+      <button class="x" title="Fermer" data-action="window.close"><svg class="i"><use href="#i-close"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<!-- ================= NAVIGATION (menu hamburger) ================= -->
+<aside class="side" id="side">
+  <nav aria-label="Modules">
+    <a class="nav active" href="#" aria-current="page"><svg class="i"><use href="#i-home"/></svg><span>Accueil</span></a>
+    <a class="nav" href="module.html?m=handbag"><svg class="i"><use href="#i-bag"/></svg><span>HandBag</span></a>
+    <a class="nav" href="module.html?m=bibliotheque"><svg class="i"><use href="#i-lib"/></svg><span>Bibliothèque</span></a>
+    <a class="nav" href="module.html?m=liens"><svg class="i"><use href="#i-globe"/></svg><span>Liens</span></a>
+    <a class="nav" href="module.html?m=formation"><svg class="i"><use href="#i-cap"/></svg><span>Formation</span></a>
+  </nav>
+  <nav aria-label="Système">
+    <a class="nav" href="module.html?m=handbag&amp;file=options"><svg class="i"><use href="#i-sliders"/></svg><span>Réglages</span></a>
+    <a class="nav" href="module.html?m=handbag&amp;file=guide"><svg class="i"><use href="#i-help"/></svg><span>Aide</span></a>
+  </nav>
+</aside>
+
+<!-- ================= MAIN ================= -->
+<main class="main">
+
+  <section class="card hero">
+    <div class="hero-text">
+      <div class="hero-brand">
+        <span class="logo" style="--h:78px"><img class="base" src="img/logo/1.svg" alt="NOA"><img class="a on" src="img/logo/1.svg" alt="" aria-hidden="true"><img class="a" src="img/logo/2.svg" alt="" aria-hidden="true"><img class="a" src="img/logo/3.svg" alt="" aria-hidden="true"></span>
+        <div class="tag">BRIDGE ENGINEERING</div>
+        <p class="sub">Calcul · Dimensionnement · Ferraillage · Analyse</p>
+      </div>
+      <div class="greet">
+        <h2><span id="hello">Bonjour</span>, Mohamed Amine</h2>
+        <p><span id="today">Mercredi 16 décembre 2026</span> · <span id="hero-count">Aucune étude en cours</span></p>
+        <div class="actions">
+          <button class="btn primary" data-action="study.new"><svg class="i"><use href="#i-file"/></svg>Nouvelle étude</button>
+          <button class="btn" data-action="study.open"><svg class="i"><use href="#i-folder"/></svg>Ouvrir un projet</button>
+        </div>
+      </div>
+    </div>
+    <nav class="hero-links" aria-label="Accès rapide">
+      <a class="hl" href="#h-studies" data-go="studies"><span class="hl-i"><svg class="i"><use href="#i-clock"/></svg></span><span class="hl-t"><b>Études récentes</b><small id="hl-studies">—</small></span><svg class="i hl-a"><use href="#i-arrow"/></svg></a>
+      <a class="hl" href="#h-team" data-go="team"><span class="hl-i"><svg class="i"><use href="#i-users"/></svg></span><span class="hl-t"><b>Activité de l'équipe</b><small id="hl-team">—</small></span><svg class="i hl-a"><use href="#i-arrow"/></svg></a>
+    </nav>
+      <div class="hero-art">
+        <svg viewBox="0 0 520 210" preserveAspectRatio="xMidYMid slice" fill="none" role="img" aria-label="Illustration : pont suspendu, en arc et à haubans"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#072e1b"/><stop offset=".6" stop-color="#0c5230"/><stop offset="1" stop-color="#13753e"/></linearGradient><linearGradient id="gnd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#179647"/><stop offset="1" stop-color="#0e6a33"/></linearGradient><radialGradient id="glow" cx=".7" cy=".3" r=".65"><stop offset="0" stop-color="#46d983" stop-opacity=".32"/><stop offset="1" stop-color="#46d983" stop-opacity="0"/></radialGradient></defs><rect width="520" height="210" fill="url(#sky)"/><rect width="520" height="210" fill="url(#glow)"/><path d="M0 0V210M26 0V210M52 0V210M78 0V210M104 0V210M130 0V210M156 0V210M182 0V210M208 0V210M234 0V210M260 0V210M286 0V210M312 0V210M338 0V210M364 0V210M390 0V210M416 0V210M442 0V210M468 0V210M494 0V210M520 0V210M0 0H520M0 26H520M0 52H520M0 78H520M0 104H520M0 130H520M0 156H520M0 182H520M0 208H520" stroke="#fff" stroke-opacity=".05"/><rect y="172" width="520" height="38" fill="url(#gnd)"/><g class="br on" data-type="suspendu"><path class="draw" pathLength="1" style="--d:0.5s" d="M3 172V210M12 172V210M21 172V210M30 172V210M39 172V210M48 172V210M57 172V210M66 172V210M75 172V210M84 172V210M93 172V210M102 172V210M111 172V210M120 172V210M129 172V210M138 172V210M147 172V210M156 172V210M165 172V210M174 172V210M183 172V210M192 172V210M201 172V210M210 172V210M219 172V210M228 172V210M237 172V210M246 172V210M255 172V210M264 172V210M273 172V210M282 172V210M291 172V210M300 172V210M309 172V210M318 172V210M327 172V210M336 172V210M345 172V210M354 172V210M363 172V210M372 172V210M381 172V210M390 172V210M399 172V210M408 172V210M417 172V210M426 172V210M435 172V210M444 172V210M453 172V210M462 172V210M471 172V210M480 172V210M489 172V210M498 172V210M507 172V210M516 172V210" stroke="#e4fbec" stroke-opacity=".15" stroke-width="1.2"/><rect class="grow" style="--d:0.0s" x="147" y="50" width="6" height="122" fill="#e4fbec"/><rect class="grow" style="--d:0.12s" x="367" y="50" width="6" height="122" fill="#e4fbec"/><path class="draw" pathLength="1" style="--d:0.35s" d="M0 139.6 L4 141.9 L8 144 L12 145.9 L16 147.5 L20 148.9 L24 150 L28 150.9 L32 151.5 L36 151.9 L40 152 L44 151.9 L48 151.5 L52 150.9 L56 150 L60 148.9 L64 147.5 L68 145.9 L72 144 L76 141.9 L80 139.6 L84 137 L88 134.1 L92 131 L96 127.6 L100 124 L104 120.2 L108 116.1 L112 111.7 L116 107.1 L120 102.3 L124 97.2 L128 91.8 L132 86.2 L136 80.4 L140 74.3 L144 68 L148 61.4 L150 58 L152 61.4 L156 68 L160 74.3 L164 80.4 L168 86.2 L172 91.8 L176 97.2 L180 102.3 L184 107.1 L188 111.7 L192 116.1 L196 120.2 L200 124 L204 127.6 L208 131 L212 134.1 L216 137 L220 139.6 L224 141.9 L228 144 L232 145.9 L236 147.5 L240 148.9 L244 150 L248 150.9 L252 151.5 L256 151.9 L260 152 L264 151.9 L268 151.5 L272 150.9 L276 150 L280 148.9 L284 147.5 L288 145.9 L292 144 L296 141.9 L300 139.6 L304 137 L308 134.1 L312 131 L316 127.6 L320 124 L324 120.2 L328 116.1 L332 111.7 L336 107.1 L340 102.3 L344 97.2 L348 91.8 L352 86.2 L356 80.4 L360 74.3 L364 68 L368 61.4 L370 58 L372 61.4 L376 68 L380 74.3 L384 80.4 L388 86.2 L392 91.8 L396 97.2 L400 102.3 L404 107.1 L408 111.7 L412 116.1 L416 120.2 L420 124 L424 127.6 L428 131 L432 134.1 L436 137 L440 139.6 L444 141.9 L448 144 L452 145.9 L456 147.5 L460 148.9 L464 150 L468 150.9 L472 151.5 L476 151.9 L480 152 L484 151.9 L488 151.5 L492 150.9 L496 150 L500 148.9 L504 147.5 L508 145.9 L512 144 L516 141.9 L520 139.6" stroke="#e4fbec" stroke-width="2.4"/><path class="draw" pathLength="1" style="--d:0.75s" d="M5 142.5V165M15 147.1V165M25 150.3V165M35 151.8V165M45 151.8V165M55 150.3V165M65 147.1V165M75 142.5V165M85 136.3V165M95 128.5V165M105 119.2V165M115 108.3V165M125 95.9V165M135 81.9V165M165 81.9V165M175 95.9V165M185 108.3V165M195 119.2V165M205 128.5V165M215 136.3V165M225 142.5V165M235 147.1V165M245 150.3V165M255 151.8V165M265 151.8V165M275 150.3V165M285 147.1V165M295 142.5V165M305 136.3V165M315 128.5V165M325 119.2V165M335 108.3V165M345 95.9V165M355 81.9V165M385 81.9V165M395 95.9V165M405 108.3V165M415 119.2V165M425 128.5V165M435 136.3V165M445 142.5V165M455 147.1V165M465 150.3V165M475 151.8V165M485 151.8V165M495 150.3V165M505 147.1V165M515 142.5V165" stroke="#e4fbec" stroke-opacity=".8" stroke-width="1.1"/></g><g class="br" data-type="arc"><path class="draw" pathLength="1" style="--d:0s" d="M16 171V210M504 171V210" stroke="#e4fbec" stroke-opacity=".5" stroke-width="3"/><path class="draw" pathLength="1" style="--d:0.1s" d="M52 184 L56 180.3 L60 176.8 L64 173.2 L68 169.8 L72 166.4 L76 163.1 L80 159.9 L84 156.7 L88 153.6 L92 150.6 L96 147.7 L100 144.8 L104 142 L108 139.3 L112 136.6 L116 134 L120 131.5 L124 129 L128 126.7 L132 124.4 L136 122.1 L140 120 L144 117.9 L148 115.8 L152 113.9 L156 112 L160 110.2 L164 108.4 L168 106.8 L172 105.2 L176 103.7 L180 102.2 L184 100.8 L188 99.5 L192 98.3 L196 97.1 L200 96 L204 95 L208 94 L212 93.1 L216 92.3 L220 91.6 L224 90.9 L228 90.3 L232 89.7 L236 89.3 L240 88.9 L244 88.6 L248 88.3 L252 88.1 L256 88 L260 88 L264 88 L268 88.1 L272 88.3 L276 88.6 L280 88.9 L284 89.3 L288 89.7 L292 90.3 L296 90.9 L300 91.6 L304 92.3 L308 93.1 L312 94 L316 95 L320 96 L324 97.1 L328 98.3 L332 99.5 L336 100.8 L340 102.2 L344 103.7 L348 105.2 L352 106.8 L356 108.4 L360 110.2 L364 112 L368 113.9 L372 115.8 L376 117.9 L380 120 L384 122.1 L388 124.4 L392 126.7 L396 129 L400 131.5 L404 134 L408 136.6 L412 139.3 L416 142 L420 144.8 L424 147.7 L428 150.6 L432 153.6 L436 156.7 L440 159.9 L444 163.1 L448 166.4 L452 169.8 L456 173.2 L460 176.8 L464 180.3 L468 184" stroke="#e4fbec" stroke-width="4"/><path class="draw" pathLength="1" style="--d:0.3s" d="M62 184 L66 180.5 L70 177.1 L74 173.8 L78 170.5 L82 167.3 L86 164.2 L90 161.1 L94 158.2 L98 155.2 L102 152.4 L106 149.6 L110 146.9 L114 144.3 L118 141.7 L122 139.3 L126 136.8 L130 134.5 L134 132.2 L138 130 L142 127.9 L146 125.8 L150 123.9 L154 121.9 L158 120.1 L162 118.3 L166 116.6 L170 115 L174 113.4 L178 111.9 L182 110.5 L186 109.2 L190 107.9 L194 106.7 L198 105.5 L202 104.5 L206 103.5 L210 102.5 L214 101.7 L218 100.9 L222 100.2 L226 99.6 L230 99 L234 98.5 L238 98.1 L242 97.7 L246 97.4 L250 97.2 L254 97.1 L258 97 L262 97 L266 97.1 L270 97.2 L274 97.4 L278 97.7 L282 98.1 L286 98.5 L290 99 L294 99.6 L298 100.2 L302 100.9 L306 101.7 L310 102.5 L314 103.5 L318 104.5 L322 105.5 L326 106.7 L330 107.9 L334 109.2 L338 110.5 L342 111.9 L346 113.4 L350 115 L354 116.6 L358 118.3 L362 120.1 L366 121.9 L370 123.9 L374 125.8 L378 127.9 L382 130 L386 132.2 L390 134.5 L394 136.8 L398 139.3 L402 141.7 L406 144.3 L410 146.9 L414 149.6 L418 152.4 L422 155.2 L426 158.2 L430 161.1 L434 164.2 L438 167.3 L442 170.5 L446 173.8 L450 177.1 L454 180.5 L458 184" stroke="#e4fbec" stroke-opacity=".7" stroke-width="1.6"/><path class="draw" pathLength="1" style="--d:0.75s" d="M93 158.9V165M106 149.6V165M119 141.1V165M132 133.4V165M145 126.3V165M158 120.1V165M171 114.6V165M184 109.8V165M197 105.8V165M210 102.5V165M223 100V165M236 98.3V165M249 97.3V165M262 97V165M275 97.5V165M288 98.7V165M301 100.7V165M314 103.5V165M327 107V165M340 111.2V165M353 116.2V165M366 121.9V165M379 128.4V165M392 135.7V165M405 143.7V165M418 152.4V165" stroke="#e4fbec" stroke-opacity=".8" stroke-width="1.1"/></g><g class="br" data-type="haubans"><g class="grow" style="--d:0s"><path d="M253 172L255 44H261L263 172Z" fill="#e4fbec"/><path d="M258 54V163" stroke="#0c5230" stroke-width="1.6"/></g><path class="draw" pathLength="1" style="--d:1.05s" d="M258 58L22 165" stroke="#e4fbec" stroke-opacity=".85" stroke-width="1"/><path class="draw" pathLength="1" style="--d:1.05s" d="M258 58L494 165" stroke="#e4fbec" stroke-opacity=".85" stroke-width="1"/><path class="draw" pathLength="1" style="--d:0.99s" d="M258 63.2L42 165" stroke="#e4fbec" stroke-opacity=".85" stroke-width="1"/><path class="draw" pathLength="1" style="--d:0.99s" d="M258 63.2L474 165" stroke="#e4fbec" stroke-opacity=".85" stroke-width="1"/><path class="draw" pathLength="1" style="--d:0.93s" d="M258 68.4L62 165" stroke="#e4fbec" stroke-opacity=".85" stroke-width="1"/><path class="draw" pathLength="1" style="--d:0.93s" d="M258 68.4L454 165" stroke="#e4fbec" stroke-opacity=".85" stroke-width="1"/><path class="draw" pathLength="1" style="--d:0.87s" d="M258 73.6L82 165" stroke="#e4fbec" stroke-opacity=".85" stroke-width="1"/><path class="draw" pathLength="1" style="--d:0.87s" d="M258 73.6L434 165" stroke="#e4fbec" stroke-opacity=".85" stroke-width="1"/><path class="draw" pathLength="1" style="--d:0.81s" d="M258 78.8L102 165" stroke="#e4fbec" stroke-opacity=".85" stroke-width="1"/><path class="draw" pathLength="1" style="--d:0.81s" d="M258 78.8L414 165" stroke="#e4fbec" stroke-opacity=".85" stroke-width="1"/><path class="draw" pathLength="1" style="--d:0.75s" d="M258 84L122 165" stroke="#e4fbec" stroke-opacity=".85" stroke-width="1"/><path class="draw" pathLength="1" style="--d:0.75s" d="M258 84L394 165" stroke="#e4fbec" stroke-opacity=".85" stroke-width="1"/><path class="draw" pathLength="1" style="--d:0.69s" d="M258 89.2L142 165" stroke="#e4fbec" stroke-opacity=".85" stroke-width="1"/><path class="draw" pathLength="1" style="--d:0.69s" d="M258 89.2L374 165" stroke="#e4fbec" stroke-opacity=".85" stroke-width="1"/><path class="draw" pathLength="1" style="--d:0.63s" d="M258 94.4L162 165" stroke="#e4fbec" stroke-opacity=".85" stroke-width="1"/><path class="draw" pathLength="1" style="--d:0.63s" d="M258 94.4L354 165" stroke="#e4fbec" stroke-opacity=".85" stroke-width="1"/><path class="draw" pathLength="1" style="--d:0.57s" d="M258 99.6L182 165" stroke="#e4fbec" stroke-opacity=".85" stroke-width="1"/><path class="draw" pathLength="1" style="--d:0.57s" d="M258 99.6L334 165" stroke="#e4fbec" stroke-opacity=".85" stroke-width="1"/><path class="draw" pathLength="1" style="--d:0.51s" d="M258 104.8L202 165" stroke="#e4fbec" stroke-opacity=".85" stroke-width="1"/><path class="draw" pathLength="1" style="--d:0.51s" d="M258 104.8L314 165" stroke="#e4fbec" stroke-opacity=".85" stroke-width="1"/><path class="draw" pathLength="1" style="--d:0.45s" d="M258 110L222 165" stroke="#e4fbec" stroke-opacity=".85" stroke-width="1"/><path class="draw" pathLength="1" style="--d:0.45s" d="M258 110L294 165" stroke="#e4fbec" stroke-opacity=".85" stroke-width="1"/></g><path d="M0 165H520" stroke="#e4fbec" stroke-width="3.4"/><path d="M0 171H520" stroke="#e4fbec" stroke-opacity=".75" stroke-width="1.4"/></svg>
+      </div>
+  </section>
+
+  <section aria-labelledby="h-modules">
+    <div class="sec-head"><h2 id="h-modules">Modules d'étude &amp; de conception</h2></div>
+    <div class="modules">
+      <article class="mod m1" tabindex="0" aria-expanded="false" aria-label="Bridge Modeler : afficher le détail">
+        <div class="mod-art"><svg viewBox="2 12 236 126" preserveAspectRatio="xMidYMid meet" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24.2 63.5 L28.5 64.7" stroke="#8f9b95" stroke-width="0.56" fill="none" stroke-opacity="0.55" stroke-dasharray="2 2"/><path d="M24.2 63.5 L4.0 76.1" stroke="#8f9b95" stroke-width="0.56" fill="none" stroke-opacity="0.55" stroke-dasharray="2 2"/><path d="M24.2 63.5 L24.2 50.0" stroke="#8f9b95" stroke-width="0.56" fill="none" stroke-opacity="0.55" stroke-dasharray="2 2"/><path d="M4.0 62.7 L8.2 63.9 L8.2 77.3 L4.0 76.1 Z" stroke="#8f9b95" stroke-width="0.72" fill="#e9eeeb" fill-opacity="0.62"/><path d="M28.5 51.2 L8.2 63.9 L8.2 77.3 L28.5 64.7 Z" stroke="#8f9b95" stroke-width="0.72" fill="#dde4e0" fill-opacity="0.62"/><path d="M24.2 50.0 L28.5 51.2 L8.2 63.9 L4.0 62.7 Z" stroke="#8f9b95" stroke-width="0.72" fill="#f6f8f7" fill-opacity="0.62"/><path d="M48.1 65.0 L50.2 65.6 L50.2 77.1 L48.1 76.5 Z" stroke="#8f9b95" stroke-width="0.72" fill="#e9eeeb" fill-opacity="0.62"/><path d="M52.8 64.0 L50.2 65.6 L50.2 77.1 L52.8 75.4 Z" stroke="#8f9b95" stroke-width="0.72" fill="#dde4e0" fill-opacity="0.62"/><path d="M50.7 63.3 L52.8 64.0 L50.2 65.6 L48.1 65.0 Z" stroke="#8f9b95" stroke-width="0.72" fill="#f6f8f7" fill-opacity="0.62"/><path d="M38.7 70.8 L40.8 71.4 L40.8 82.9 L38.7 82.3 Z" stroke="#8f9b95" stroke-width="0.72" fill="#e9eeeb" fill-opacity="0.62"/><path d="M43.5 69.8 L40.8 71.4 L40.8 82.9 L43.5 81.3 Z" stroke="#8f9b95" stroke-width="0.72" fill="#dde4e0" fill-opacity="0.62"/><path d="M41.3 69.2 L43.5 69.8 L40.8 71.4 L38.7 70.8 Z" stroke="#8f9b95" stroke-width="0.72" fill="#f6f8f7" fill-opacity="0.62"/><path d="M34.6 70.4 L38.9 71.6 L38.9 73.6 L34.6 72.4 Z" stroke="#8f9b95" stroke-width="0.72" fill="#e9eeeb" fill-opacity="0.62"/><path d="M56.9 60.4 L38.9 71.6 L38.9 73.6 L56.9 62.4 Z" stroke="#8f9b95" stroke-width="0.72" fill="#dde4e0" fill-opacity="0.62"/><path d="M52.6 59.2 L56.9 60.4 L38.9 71.6 L34.6 70.4 Z" stroke="#8f9b95" stroke-width="0.72" fill="#f6f8f7" fill-opacity="0.62"/><path d="M76.3 73.1 L78.5 73.7 L78.5 85.2 L76.3 84.6 Z" stroke="#8f9b95" stroke-width="0.72" fill="#e9eeeb" fill-opacity="0.62"/><path d="M81.1 72.1 L78.5 73.7 L78.5 85.2 L81.1 83.5 Z" stroke="#8f9b95" stroke-width="0.72" fill="#dde4e0" fill-opacity="0.62"/><path d="M79.0 71.4 L81.1 72.1 L78.5 73.7 L76.3 73.1 Z" stroke="#8f9b95" stroke-width="0.72" fill="#f6f8f7" fill-opacity="0.62"/><path d="M67.0 78.9 L69.1 79.5 L69.1 91.0 L67.0 90.4 Z" stroke="#8f9b95" stroke-width="0.72" fill="#e9eeeb" fill-opacity="0.62"/><path d="M71.7 77.9 L69.1 79.5 L69.1 91.0 L71.7 89.4 Z" stroke="#8f9b95" stroke-width="0.72" fill="#dde4e0" fill-opacity="0.62"/><path d="M69.6 77.3 L71.7 77.9 L69.1 79.5 L67.0 78.9 Z" stroke="#8f9b95" stroke-width="0.72" fill="#f6f8f7" fill-opacity="0.62"/><path d="M62.9 78.5 L67.1 79.7 L67.1 81.7 L62.9 80.5 Z" stroke="#8f9b95" stroke-width="0.72" fill="#e9eeeb" fill-opacity="0.62"/><path d="M85.1 68.5 L67.1 79.7 L67.1 81.7 L85.1 70.5 Z" stroke="#8f9b95" stroke-width="0.72" fill="#dde4e0" fill-opacity="0.62"/><path d="M80.9 67.3 L85.1 68.5 L67.1 79.7 L62.9 78.5 Z" stroke="#8f9b95" stroke-width="0.72" fill="#f6f8f7" fill-opacity="0.62"/><path d="M111.8 88.6 L116.0 89.8" stroke="#8f9b95" stroke-width="0.56" fill="none" stroke-opacity="0.55" stroke-dasharray="2 2"/><path d="M111.8 88.6 L91.5 101.2" stroke="#8f9b95" stroke-width="0.56" fill="none" stroke-opacity="0.55" stroke-dasharray="2 2"/><path d="M111.8 88.6 L111.8 75.1" stroke="#8f9b95" stroke-width="0.56" fill="none" stroke-opacity="0.55" stroke-dasharray="2 2"/><path d="M91.5 87.7 L95.8 89.0 L95.8 102.4 L91.5 101.2 Z" stroke="#8f9b95" stroke-width="0.72" fill="#e9eeeb" fill-opacity="0.62"/><path d="M116.0 76.3 L95.8 89.0 L95.8 102.4 L116.0 89.8 Z" stroke="#8f9b95" stroke-width="0.72" fill="#dde4e0" fill-opacity="0.62"/><path d="M111.8 75.1 L116.0 76.3 L95.8 89.0 L91.5 87.7 Z" stroke="#8f9b95" stroke-width="0.72" fill="#f6f8f7" fill-opacity="0.62"/><path d="M24.4 50.8 L109.3 75.2 L109.3 77.4 L24.4 53.0 Z" stroke="#8f9b95" stroke-width="0.72" fill="#e9eeeb" fill-opacity="0.75"/><path d="M110.6 74.4 L109.3 75.2 L109.3 77.4 L110.6 76.6 Z" stroke="#8f9b95" stroke-width="0.72" fill="#dde4e0" fill-opacity="0.75"/><path d="M25.7 50.0 L110.6 74.4 L109.3 75.2 L24.4 50.8 Z" stroke="#8f9b95" stroke-width="0.72" fill="#f6f8f7" fill-opacity="0.75"/><path d="M19.5 53.9 L104.4 78.2 L104.4 80.4 L19.5 56.1 Z" stroke="#8f9b95" stroke-width="0.72" fill="#e9eeeb" fill-opacity="0.75"/><path d="M105.8 77.4 L104.4 78.2 L104.4 80.4 L105.8 79.6 Z" stroke="#8f9b95" stroke-width="0.72" fill="#dde4e0" fill-opacity="0.75"/><path d="M20.8 53.0 L105.8 77.4 L104.4 78.2 L19.5 53.9 Z" stroke="#8f9b95" stroke-width="0.72" fill="#f6f8f7" fill-opacity="0.75"/><path d="M14.6 56.9 L99.6 81.3 L99.6 83.5 L14.6 59.1 Z" stroke="#8f9b95" stroke-width="0.72" fill="#e9eeeb" fill-opacity="0.75"/><path d="M100.9 80.5 L99.6 81.3 L99.6 83.5 L100.9 82.7 Z" stroke="#8f9b95" stroke-width="0.72" fill="#dde4e0" fill-opacity="0.75"/><path d="M15.9 56.1 L100.9 80.5 L99.6 81.3 L14.6 56.9 Z" stroke="#8f9b95" stroke-width="0.72" fill="#f6f8f7" fill-opacity="0.75"/><path d="M9.7 60.0 L94.7 84.3 L94.7 86.5 L9.7 62.2 Z" stroke="#8f9b95" stroke-width="0.72" fill="#e9eeeb" fill-opacity="0.75"/><path d="M96.0 83.5 L94.7 84.3 L94.7 86.5 L96.0 85.7 Z" stroke="#8f9b95" stroke-width="0.72" fill="#dde4e0" fill-opacity="0.75"/><path d="M11.1 59.1 L96.0 83.5 L94.7 84.3 L9.7 60.0 Z" stroke="#8f9b95" stroke-width="0.72" fill="#f6f8f7" fill-opacity="0.75"/><path d="M26.8 48.9 L112.7 73.5" stroke="#7d8883" stroke-width="0.56" fill="none" stroke-opacity="0.55" stroke-dasharray="2 2"/><path d="M26.8 48.9 L7.3 61.1" stroke="#7d8883" stroke-width="0.56" fill="none" stroke-opacity="0.55" stroke-dasharray="2 2"/><path d="M26.8 48.9 L26.8 47.6" stroke="#7d8883" stroke-width="0.56" fill="none" stroke-opacity="0.55" stroke-dasharray="2 2"/><path d="M7.3 59.7 L93.2 84.3 L93.2 85.7 L7.3 61.1 Z" stroke="#7d8883" stroke-width="0.72" fill="#e6eae8" fill-opacity="0.85"/><path d="M112.7 72.2 L93.2 84.3 L93.2 85.7 L112.7 73.5 Z" stroke="#7d8883" stroke-width="0.72" fill="#d8dedb" fill-opacity="0.85"/><path d="M26.8 47.6 L112.7 72.2 L93.2 84.3 L7.3 59.7 Z" stroke="#7d8883" stroke-width="0.72" fill="#f4f6f5" fill-opacity="0.85"/><path d="M17.5 53.7 L102.5 78.1" stroke="#8c9893" stroke-width="0.88" fill="none" stroke-dasharray="5 4"/><text x="8" y="30" font-family="Segoe UI,Arial,sans-serif" font-size="7.6" font-weight="700" fill="#4d5a54" stroke="none" text-anchor="start">MAQUETTE 3D</text><path d="M116 75H134" stroke="#1f2723" stroke-width="1.6"/><path d="M130 71l5 4-5 4" stroke="#1f2723" stroke-width="1.6"/><rect x="140" y="16" width="96" height="120" rx="2" fill="#fff" stroke="#c9d2cd"/><rect x="144" y="20" width="88" height="112" stroke="#8c9893" stroke-width=".6"/><text x="149" y="30" font-family="Segoe UI,Arial,sans-serif" font-size="6.8" font-weight="700" fill="#4d5a54" stroke="none" text-anchor="start">ÉLÉVATION</text><path d="M149 46H227M149 49H227" stroke="#4d5a54" stroke-width=".9"/><path d="M151 49v14h-4M225 49v14h4" stroke="#4d5a54" stroke-width=".9"/><path d="M175 49v16M179 49v16M197 49v16M201 49v16" stroke="#4d5a54" stroke-width=".9"/><path d="M145 65H231" stroke="#8c9893" stroke-width=".6" stroke-dasharray="3 2"/><path d="M149 39H227M149 36.5v5M177 36.5v5M199 36.5v5M227 36.5v5" stroke="#1f2723" stroke-width=".7"/><text x="149" y="76" font-family="Segoe UI,Arial,sans-serif" font-size="6.8" font-weight="700" fill="#4d5a54" stroke="none" text-anchor="start">COUPE A-A</text><path d="M154 82H206V85H154Z" fill="#eef2f0" stroke="#4d5a54" stroke-width=".9"/><path d="M160 85V96h-2v2h8v-2h-2V85" stroke="#4d5a54" stroke-width=".9"/><path d="M172 85V96h-2v2h8v-2h-2V85" stroke="#4d5a54" stroke-width=".9"/><path d="M184 85V96h-2v2h8v-2h-2V85" stroke="#4d5a54" stroke-width=".9"/><path d="M196 85V96h-2v2h8v-2h-2V85" stroke="#4d5a54" stroke-width=".9"/><path d="M154 104H206M154 101.5v5M206 101.5v5" stroke="#1f2723" stroke-width=".7"/><rect x="190" y="112" width="42" height="20" fill="#eef1ef" stroke="#8c9893" stroke-width=".6"/><path d="M190 122H232M210 112V132" stroke="#8c9893" stroke-width=".5"/><rect x="148" y="114" width="34" height="14" rx="3" fill="#1f2723"/><text x="165" y="123.5" font-family="Segoe UI,Arial,sans-serif" font-size="8.5" font-weight="700" fill="#fff" stroke="none" text-anchor="middle">DWG</text></svg></div>
+        <div class="mod-b">
+          <div class="mod-h"><span class="badge">M1</span><h3>Bridge Modeler</h3></div>
+          <p class="mod-sub">Modélisation 3D et plans AutoCAD</p>
+          <div class="mod-f"><button type="button" class="det" tabindex="-1">Détails<svg class="i"><use href="#i-arrow"/></svg></button><a class="launch" href="ponts-types.html?m=m1">Accéder au module<svg class="i"><use href="#i-arrow"/></svg></a></div>
+        </div>
+        <div class="mod-x" role="region" aria-label="Détail de Bridge Modeler">
+          <div class="mod-xh"><span class="badge">M1</span><b>Bridge Modeler · ce que fait le module</b></div>
+          <ul class="mod-l">
+          <li>Modélisation 3D paramétrique de tous types de ponts</li>
+          <li>Plans d'exécution AutoCAD automatiques</li>
+          <li>Bibliothèque de culées, piles et chevêtres</li>
+          <li>Export direct DWG / DXF</li>
+          </ul>
+          <div class="mod-f"><button type="button" class="det back">Fermer</button><a class="launch" href="ponts-types.html?m=m1" aria-label="Accéder au module Bridge Modeler">Accéder au module<svg class="i"><use href="#i-arrow"/></svg></a></div>
+        </div>
+      </article>
+      <article class="mod m2" tabindex="0" aria-expanded="false" aria-label="Bridge Engine : afficher le détail">
+        <div class="mod-art"><svg viewBox="6 6 216 144" preserveAspectRatio="xMidYMid meet" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 14H218" stroke="#1f2723" stroke-width="1.1"/><path d="M22.0 14V30M19.8 26.5l2.2 3.5 2.2-3.5" stroke="#1f2723" stroke-width=".9"/><path d="M36.0 14V30M33.8 26.5l2.2 3.5 2.2-3.5" stroke="#1f2723" stroke-width=".9"/><path d="M50.0 14V30M47.8 26.5l2.2 3.5 2.2-3.5" stroke="#1f2723" stroke-width=".9"/><path d="M64.0 14V30M61.8 26.5l2.2 3.5 2.2-3.5" stroke="#1f2723" stroke-width=".9"/><path d="M78.0 14V30M75.8 26.5l2.2 3.5 2.2-3.5" stroke="#1f2723" stroke-width=".9"/><path d="M92.0 14V30M89.8 26.5l2.2 3.5 2.2-3.5" stroke="#1f2723" stroke-width=".9"/><path d="M106.0 14V30M103.8 26.5l2.2 3.5 2.2-3.5" stroke="#1f2723" stroke-width=".9"/><path d="M120.0 14V30M117.8 26.5l2.2 3.5 2.2-3.5" stroke="#1f2723" stroke-width=".9"/><path d="M134.0 14V30M131.8 26.5l2.2 3.5 2.2-3.5" stroke="#1f2723" stroke-width=".9"/><path d="M148.0 14V30M145.8 26.5l2.2 3.5 2.2-3.5" stroke="#1f2723" stroke-width=".9"/><path d="M162.0 14V30M159.8 26.5l2.2 3.5 2.2-3.5" stroke="#1f2723" stroke-width=".9"/><path d="M176.0 14V30M173.8 26.5l2.2 3.5 2.2-3.5" stroke="#1f2723" stroke-width=".9"/><path d="M190.0 14V30M187.8 26.5l2.2 3.5 2.2-3.5" stroke="#1f2723" stroke-width=".9"/><path d="M204.0 14V30M201.8 26.5l2.2 3.5 2.2-3.5" stroke="#1f2723" stroke-width=".9"/><path d="M218.0 14V30M215.8 26.5l2.2 3.5 2.2-3.5" stroke="#1f2723" stroke-width=".9"/><text x="10" y="17" font-family="Segoe UI,Arial,sans-serif" font-size="9.8" font-weight="700" fill="#1f2723" stroke="none" text-anchor="start" font-style="italic">q</text><rect x="22" y="32" width="196" height="5" fill="#eef2f0" stroke="#4d5a54" stroke-width="1"/><path d="M22 37l-5 8h10z" fill="#fff" stroke="#4d5a54" stroke-width=".9"/><path d="M15 45h14" stroke="#4d5a54" stroke-width=".9"/><path d="M120 37l-5 7h10z" fill="#fff" stroke="#4d5a54" stroke-width=".9"/><circle cx="117" cy="46" r="1.5" stroke="#4d5a54" stroke-width=".7"/><circle cx="123" cy="46" r="1.5" stroke="#4d5a54" stroke-width=".7"/><path d="M218 37l-5 7h10z" fill="#fff" stroke="#4d5a54" stroke-width=".9"/><circle cx="215" cy="46" r="1.5" stroke="#4d5a54" stroke-width=".7"/><circle cx="221" cy="46" r="1.5" stroke="#4d5a54" stroke-width=".7"/><path d="M22 52H120M120 52H218M22 49.5v5M120 49.5v5M218 49.5v5" stroke="#8c9893" stroke-width=".6"/><text x="71.0" y="50" font-family="Segoe UI,Arial,sans-serif" font-size="7.9" font-weight="400" fill="#8c9893" stroke="none" text-anchor="middle" font-style="italic">L</text><text x="169.0" y="50" font-family="Segoe UI,Arial,sans-serif" font-size="7.9" font-weight="400" fill="#8c9893" stroke="none" text-anchor="middle" font-style="italic">L</text><path d="M22 82H218" stroke="#8c9893" stroke-width=".7"/><path d="M22.0 82.0 L24.4 83.7 L26.9 85.3 L29.4 86.8 L31.8 88.2 L34.2 89.4 L36.7 90.5 L39.1 91.6 L41.6 92.5 L44.0 93.2 L46.5 93.9 L49.0 94.4 L51.4 94.8 L53.9 95.1 L56.3 95.3 L58.8 95.4 L61.2 95.3 L63.6 95.1 L66.1 94.8 L68.5 94.4 L71.0 93.9 L73.5 93.2 L75.9 92.5 L78.3 91.6 L80.8 90.5 L83.2 89.4 L85.7 88.2 L88.2 86.8 L90.6 85.3 L93.0 83.7 L95.5 82.0 L98.0 80.2 L100.4 78.2 L102.8 76.1 L105.3 73.9 L107.8 71.6 L110.2 69.2 L112.7 66.6 L115.1 63.9 L117.5 61.2 L120.0 58.2 L122.5 61.2 L124.9 63.9 L127.3 66.6 L129.8 69.2 L132.2 71.6 L134.7 73.9 L137.2 76.1 L139.6 78.2 L142.1 80.2 L144.5 82.0 L146.9 83.7 L149.4 85.3 L151.8 86.8 L154.3 88.2 L156.8 89.4 L159.2 90.5 L161.7 91.6 L164.1 92.5 L166.6 93.2 L169.0 93.9 L171.4 94.4 L173.9 94.8 L176.3 95.1 L178.8 95.3 L181.2 95.4 L183.7 95.3 L186.2 95.1 L188.6 94.8 L191.1 94.4 L193.5 93.9 L195.9 93.2 L198.4 92.5 L200.8 91.6 L203.3 90.5 L205.8 89.4 L208.2 88.2 L210.7 86.8 L213.1 85.3 L215.6 83.7 L218.0 82.0 L218 82 L22 82Z" fill="#1f2723" fill-opacity=".16" stroke="none"/><path d="M22.0 82.0 L24.4 83.7 L26.9 85.3 L29.4 86.8 L31.8 88.2 L34.2 89.4 L36.7 90.5 L39.1 91.6 L41.6 92.5 L44.0 93.2 L46.5 93.9 L49.0 94.4 L51.4 94.8 L53.9 95.1 L56.3 95.3 L58.8 95.4 L61.2 95.3 L63.6 95.1 L66.1 94.8 L68.5 94.4 L71.0 93.9 L73.5 93.2 L75.9 92.5 L78.3 91.6 L80.8 90.5 L83.2 89.4 L85.7 88.2 L88.2 86.8 L90.6 85.3 L93.0 83.7 L95.5 82.0 L98.0 80.2 L100.4 78.2 L102.8 76.1 L105.3 73.9 L107.8 71.6 L110.2 69.2 L112.7 66.6 L115.1 63.9 L117.5 61.2 L120.0 58.2 L122.5 61.2 L124.9 63.9 L127.3 66.6 L129.8 69.2 L132.2 71.6 L134.7 73.9 L137.2 76.1 L139.6 78.2 L142.1 80.2 L144.5 82.0 L146.9 83.7 L149.4 85.3 L151.8 86.8 L154.3 88.2 L156.8 89.4 L159.2 90.5 L161.7 91.6 L164.1 92.5 L166.6 93.2 L169.0 93.9 L171.4 94.4 L173.9 94.8 L176.3 95.1 L178.8 95.3 L181.2 95.4 L183.7 95.3 L186.2 95.1 L188.6 94.8 L191.1 94.4 L193.5 93.9 L195.9 93.2 L198.4 92.5 L200.8 91.6 L203.3 90.5 L205.8 89.4 L208.2 88.2 L210.7 86.8 L213.1 85.3 L215.6 83.7 L218.0 82.0" stroke="#1f2723" stroke-width="1.5"/><text x="10" y="84.5" font-family="Segoe UI,Arial,sans-serif" font-size="9.8" font-weight="700" fill="#1f2723" stroke="none" text-anchor="start" font-style="italic">M</text><text x="126" y="63" font-family="Segoe UI,Arial,sans-serif" font-size="7.9" font-weight="400" fill="#4d5a54" stroke="none" text-anchor="start">−qL²/8</text><text x="58.75" y="105" font-family="Segoe UI,Arial,sans-serif" font-size="7.6" font-weight="400" fill="#4d5a54" stroke="none" text-anchor="middle">+9qL²/128</text><path d="M22 126H218" stroke="#8c9893" stroke-width=".7"/><path d="M22 126 22.0 117.8 L120.0 139.8 L120.0 112.2 L218.0 134.2 L218 126Z" fill="#4d5a54" fill-opacity=".08" stroke="none"/><path d="M22.0 117.8 L120.0 139.8 L120.0 112.2 L218.0 134.2" stroke="#4d5a54" stroke-width="1.2"/><text x="10" y="128.5" font-family="Segoe UI,Arial,sans-serif" font-size="9.8" font-weight="700" fill="#4d5a54" stroke="none" text-anchor="start" font-style="italic">V</text><rect x="172" y="138" width="46" height="11" rx="3" fill="#1f2723"/><text x="195" y="146" font-family="Segoe UI,Arial,sans-serif" font-size="7.7" font-weight="700" fill="#fff" stroke="none" text-anchor="middle">ELU / ELS ✓</text></svg></div>
+        <div class="mod-b">
+          <div class="mod-h"><span class="badge">M2</span><h3>Bridge Engine</h3></div>
+          <p class="mod-sub">Dimensionnement et calcul structurel</p>
+          <div class="mod-f"><button type="button" class="det" tabindex="-1">Détails<svg class="i"><use href="#i-arrow"/></svg></button><a class="launch" href="ponts-types.html?m=m2">Accéder au module<svg class="i"><use href="#i-arrow"/></svg></a></div>
+        </div>
+        <div class="mod-x" role="region" aria-label="Détail de Bridge Engine">
+          <div class="mod-xh"><span class="badge">M2</span><b>Bridge Engine · ce que fait le module</b></div>
+          <ul class="mod-l">
+          <li>Calcul structural Eurocodes, BPEL, BAEL</li>
+          <li>Charges routières, thermiques et sismiques</li>
+          <li>Moments, efforts tranchants et torsions</li>
+          <li>Notes de calcul automatiques</li>
+          </ul>
+          <div class="mod-f"><button type="button" class="det back">Fermer</button><a class="launch" href="ponts-types.html?m=m2" aria-label="Accéder au module Bridge Engine">Accéder au module<svg class="i"><use href="#i-arrow"/></svg></a></div>
+        </div>
+      </article>
+      <article class="mod m3" tabindex="0" aria-expanded="false" aria-label="Bridge Rebar : afficher le détail">
+        <div class="mod-art"><svg viewBox="6 6 230 142" preserveAspectRatio="xMidYMid meet" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><text x="10" y="16" font-family="Segoe UI,Arial,sans-serif" font-size="7.1" font-weight="700" fill="#4d5a54" stroke="none" text-anchor="start">ÉLÉVATION</text><rect x="10" y="24" width="146" height="52" fill="#eef2f0" stroke="#4d5a54" stroke-width=".9"/><path d="M15.0 28V72M20.0 28V72M25.0 28V72M30.0 28V72M35.0 28V72M40.0 28V72M49.0 28V72M58.0 28V72M67.0 28V72M76.0 28V72M85.0 28V72M94.0 28V72M103.0 28V72M112.0 28V72M121.0 28V72M130.0 28V72M135.0 28V72M140.0 28V72M145.0 28V72M150.0 28V72" stroke="#8c9893" stroke-width=".8"/><path d="M14 34V28H152V34" stroke="#4d5a54" stroke-width="1.4"/><path d="M14 64V72H152V64" stroke="#1f2723" stroke-width="2.2"/><path d="M32 68.5H134" stroke="#1f2723" stroke-width="1.6"/><path d="M102 19V23M102 77V81" stroke="#4d5a54" stroke-width="1.1"/><text x="105" y="22" font-family="Segoe UI,Arial,sans-serif" font-size="7.9" font-weight="700" fill="#4d5a54" stroke="none" text-anchor="start">A</text><text x="105" y="83" font-family="Segoe UI,Arial,sans-serif" font-size="7.9" font-weight="700" fill="#4d5a54" stroke="none" text-anchor="start">A</text><path d="M60 72L57 83" stroke="#8c9893" stroke-width=".5"/><circle cx="54" cy="86" r="4.2" fill="#fff" stroke="#1f2723" stroke-width=".8"/><text x="54" y="88.3" font-family="Segoe UI,Arial,sans-serif" font-size="7.3" font-weight="700" fill="#1f2723" stroke="none" text-anchor="middle">1</text><path d="M72 28L79 13" stroke="#8c9893" stroke-width=".5"/><circle cx="76" cy="16" r="4.2" fill="#fff" stroke="#1f2723" stroke-width=".8"/><text x="76" y="18.3" font-family="Segoe UI,Arial,sans-serif" font-size="7.3" font-weight="700" fill="#1f2723" stroke="none" text-anchor="middle">2</text><path d="M80 68.5L79 83" stroke="#8c9893" stroke-width=".5"/><circle cx="76" cy="86" r="4.2" fill="#fff" stroke="#1f2723" stroke-width=".8"/><text x="76" y="88.3" font-family="Segoe UI,Arial,sans-serif" font-size="7.3" font-weight="700" fill="#1f2723" stroke="none" text-anchor="middle">3</text><path d="M30 46L27 55" stroke="#8c9893" stroke-width=".5"/><circle cx="24" cy="58" r="4.2" fill="#fff" stroke="#1f2723" stroke-width=".8"/><text x="24" y="60.3" font-family="Segoe UI,Arial,sans-serif" font-size="7.3" font-weight="700" fill="#1f2723" stroke="none" text-anchor="middle">4</text><text x="198.0" y="16" font-family="Segoe UI,Arial,sans-serif" font-size="7.3" font-weight="700" fill="#4d5a54" stroke="none" text-anchor="middle">A-A</text><rect x="176" y="20" width="44" height="62" fill="#eef2f0" stroke="#4d5a54" stroke-width=".9"/><rect x="180" y="24" width="36" height="54" rx="3" stroke="#8c9893" stroke-width="1"/><circle cx="185" cy="29" r="2.2" fill="#4d5a54"/><circle cx="211" cy="29" r="2.2" fill="#4d5a54"/><circle cx="185.5" cy="73" r="3.1" fill="#1f2723"/><circle cx="198.0" cy="73" r="3.1" fill="#1f2723"/><circle cx="210.5" cy="73" r="3.1" fill="#1f2723"/><circle cx="185.5" cy="65.5" r="2.6" fill="#1f2723"/><circle cx="210.5" cy="65.5" r="2.6" fill="#1f2723"/><rect x="10" y="92" width="222" height="54" rx="2" fill="#fff" stroke="#c9d2cd"/><rect x="10" y="92" width="222" height="10" rx="2" fill="#eef1ef"/><text x="16" y="99.5" font-family="Segoe UI,Arial,sans-serif" font-size="7.6" font-weight="700" fill="#1f2723" stroke="none" text-anchor="start">Repère</text><text x="44" y="99.5" font-family="Segoe UI,Arial,sans-serif" font-size="7.6" font-weight="700" fill="#1f2723" stroke="none" text-anchor="start">Façonnage</text><text x="150" y="99.5" font-family="Segoe UI,Arial,sans-serif" font-size="7.6" font-weight="700" fill="#1f2723" stroke="none" text-anchor="start">Ø</text><text x="194" y="99.5" font-family="Segoe UI,Arial,sans-serif" font-size="7.6" font-weight="700" fill="#1f2723" stroke="none" text-anchor="start">L (m)</text><path d="M13 102.3H229" stroke="#c9d2cd" stroke-width=".5"/><text x="16" y="110.1" font-family="Segoe UI,Arial,sans-serif" font-size="7.6" font-weight="700" fill="#4d5a54" stroke="none" text-anchor="start">1</text><path d="M44 104.1v4h60v-4" stroke="#1f2723" stroke-width="1.3"/><text x="150" y="110.1" font-family="Segoe UI,Arial,sans-serif" font-size="7.6" font-weight="400" fill="#4d5a54" stroke="none" text-anchor="start">HA25</text><text x="194" y="110.1" font-family="Segoe UI,Arial,sans-serif" font-size="7.6" font-weight="400" fill="#4d5a54" stroke="none" text-anchor="start">12,40</text><path d="M13 112.9H229" stroke="#c9d2cd" stroke-width=".5"/><text x="16" y="120.7" font-family="Segoe UI,Arial,sans-serif" font-size="7.6" font-weight="700" fill="#4d5a54" stroke="none" text-anchor="start">2</text><path d="M44 117.7h60" stroke="#1f2723" stroke-width="1.3"/><text x="150" y="120.7" font-family="Segoe UI,Arial,sans-serif" font-size="7.6" font-weight="400" fill="#4d5a54" stroke="none" text-anchor="start">HA16</text><text x="194" y="120.7" font-family="Segoe UI,Arial,sans-serif" font-size="7.6" font-weight="400" fill="#4d5a54" stroke="none" text-anchor="start">12,10</text><path d="M13 123.50000000000001H229" stroke="#c9d2cd" stroke-width=".5"/><text x="16" y="131.3" font-family="Segoe UI,Arial,sans-serif" font-size="7.6" font-weight="700" fill="#4d5a54" stroke="none" text-anchor="start">3</text><path d="M44 125.30000000000001v4h60v-4" stroke="#1f2723" stroke-width="1.3"/><text x="150" y="131.3" font-family="Segoe UI,Arial,sans-serif" font-size="7.6" font-weight="400" fill="#4d5a54" stroke="none" text-anchor="start">HA20</text><text x="194" y="131.3" font-family="Segoe UI,Arial,sans-serif" font-size="7.6" font-weight="400" fill="#4d5a54" stroke="none" text-anchor="start">8,60</text><path d="M13 134.1H229" stroke="#c9d2cd" stroke-width=".5"/><text x="16" y="141.9" font-family="Segoe UI,Arial,sans-serif" font-size="7.6" font-weight="700" fill="#4d5a54" stroke="none" text-anchor="start">4</text><path d="M66 135.4h16v6h-16z" stroke="#8c9893" stroke-width="1.3"/><text x="150" y="141.9" font-family="Segoe UI,Arial,sans-serif" font-size="7.6" font-weight="400" fill="#4d5a54" stroke="none" text-anchor="start">HA10</text><text x="194" y="141.9" font-family="Segoe UI,Arial,sans-serif" font-size="7.6" font-weight="400" fill="#4d5a54" stroke="none" text-anchor="start">1,92</text></svg></div>
+        <div class="mod-b">
+          <div class="mod-h"><span class="badge">M3</span><h3>Bridge Rebar</h3></div>
+          <p class="mod-sub">Ferraillage des éléments d'ouvrage</p>
+          <div class="mod-f"><button type="button" class="det" tabindex="-1">Détails<svg class="i"><use href="#i-arrow"/></svg></button><a class="launch" href="ponts-types.html?m=m3">Accéder au module<svg class="i"><use href="#i-arrow"/></svg></a></div>
+        </div>
+        <div class="mod-x" role="region" aria-label="Détail de Bridge Rebar">
+          <div class="mod-xh"><span class="badge">M3</span><b>Bridge Rebar · ce que fait le module</b></div>
+          <ul class="mod-l">
+          <li>Ferraillage des piles, culées, poutres et dalles</li>
+          <li>Plans de ferraillage 2D &amp; 3D</li>
+          <li>Sections d'acier, ancrages et recouvrements</li>
+          <li>Bordereaux d'aciers automatiques</li>
+          </ul>
+          <div class="mod-f"><button type="button" class="det back">Fermer</button><a class="launch" href="ponts-types.html?m=m3" aria-label="Accéder au module Bridge Rebar">Accéder au module<svg class="i"><use href="#i-arrow"/></svg></a></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <div class="lower">
+    <section class="card studies" aria-labelledby="h-studies">
+      <div class="card-h">
+        <h2 id="h-studies">Études récentes</h2>
+        <div class="seg" role="tablist" aria-label="Afficher">
+          <button class="on" data-f="all" role="tab" aria-selected="true">Toutes<em data-n="all">0</em></button>
+          <button data-f="mine" role="tab" aria-selected="false">Mes études<em data-n="mine">0</em></button>
+          <button data-f="shared" role="tab" aria-selected="false">Partagées<em data-n="shared">0</em></button>
+        </div>
+        <span class="sp"></span>
+        <button class="btn sm"><svg class="i"><use href="#i-filter"/></svg>Filtrer</button>
+      </div>
+      <div class="tbl">
+        <table>
+          <thead><tr><th class="c-th">Aperçu 3D</th><th class="c-ow">Ouvrage</th><th>Type</th><th>Phase</th><th class="c-md">Modifié</th></tr></thead>
+          <tbody id="studies-body" data-demo></tbody>
+        </table>
+        <div class="none" id="studies-none" hidden><b>Aucune étude dans cette vue</b><span>Changez d'onglet ou de filtre pour afficher d'autres études.</span></div>
+      </div>
+    </section>
+
+    <!-- ============ TEAM ACTIVITY (same height as the studies) ============ -->
+    <section class="card team" aria-labelledby="h-team">
+      <div class="card-h"><h2 id="h-team">Activité de l'équipe</h2><span class="sp"></span><span class="pill gray">Aujourd'hui</span></div>
+      <ul class="feed">
+        <li><span class="av d">YB</span><div><p><b>Y. Benali</b> a validé la note de calcul de <b class="ref">OH-12</b></p><small>Indice A</small></div><time>11:05</time></li>
+        <li><span class="av">SE</span><div><p><b>S. El Idrissi</b> a commenté le plan de ferraillage <b class="ref">PS-03 · coupe B-B</b></p><small>Ferraillage</small></div><time>09:42</time></li>
+      </ul>
+    </section>
+  </div>
+</main>
+
+<!-- ================= NEW STUDY DIALOG (desktop app) ================= -->
+<dialog class="modal" id="dlg-study">
+  <form method="dialog" id="form-study" novalidate>
+    <h3><span class="mi"><svg class="i"><use href="#i-file"/></svg></span>Nouvelle étude</h3>
+    <div class="row">
+      <label>Code ouvrage<input name="code" placeholder="OA-08" required autocomplete="off"></label>
+      <label>Phase
+        <select name="phase"><option>APS</option><option>APD</option><option>EXE</option></select>
+      </label>
+    </div>
+    <label>Désignation<input name="name" placeholder="Pont sur Oued …" required autocomplete="off"></label>
+    <label>Type d'ouvrage
+      <select name="type">
+        <option>VIPP</option><option>PPBA</option><option>PRAD</option><option>PSI-DA</option><option>PSI-DP</option>
+        <option>PICF</option><option>PIPO</option><option>Pont à haubans</option>
+        <option>Pont suspendu</option><option>Pont en arc</option><option>Autre</option>
+      </select>
+    </label>
+    <p class="err" id="study-err"></p>
+    <div class="foot">
+      <button type="button" class="btn" value="cancel" id="study-cancel">Annuler</button>
+      <button type="submit" class="btn primary"><svg class="i"><use href="#i-check"/></svg>Créer l'étude</button>
+    </div>
+  </form>
+</dialog>
+<div id="toasts" aria-live="polite"></div>
+
+<!-- ================= STATUS BAR ================= -->
+<footer class="status">
+  <span class="ok"><i class="led"></i>Connecté · synchronisé</span>
+  <span><svg class="i"><use href="#i-book"/></svg>Règlement&nbsp;: <b>Fascicule 61 Titre II · BPEL 91 rév. 99</b></span>
+  <span class="hide-sm"><svg class="i"><use href="#i-pencil"/></svg>Unités&nbsp;: <b>kN · m · MPa</b></span>
+  <span class="hide-sm" id="st-saved" hidden><svg class="i"><use href="#i-clock"/></svg>Dernière modification</span>
+  <span class="sp"></span>
+  <span><svg class="i"><use href="#i-cpu"/></svg>CPU <b id="st-cpu" title="Mesure disponible dans l'application">—</b></span>
+  <span>RAM <b id="st-ram" title="Mesure disponible dans l'application">—</b></span>
+  <span class="hide-sm"><svg class="i"><use href="#i-shield"/></svg>Licence <b>Entreprise</b></span>
+  <span>Version <b id="st-ver">2.4.0</b></span>
+</footer>
+
+<script>
+(() => {
+  // Date & greeting, kept current when the application stays open (midnight, 18 h)
+  const stamp = () => {
+    const now = new Date(), h = now.getHours();
+    const d = now.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+    const today = d.charAt(0).toUpperCase() + d.slice(1), hello = (h >= 18 || h < 5) ? 'Bonsoir' : 'Bonjour';
+    const t = document.getElementById('today'), g = document.getElementById('hello');
+    if (t.textContent !== today) t.textContent = today;
+    if (g.textContent !== hello) g.textContent = hello;
+  };
+  stamp();
+  setInterval(() => { if (!document.hidden) stamp(); }, 60e3);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) stamp(); });
+
+  // Single active item in a group
+  const pick = (sel, cls) => document.querySelectorAll(sel).forEach(el =>
+    el.addEventListener('click', e => {
+      if ((el.getAttribute('href') || '#') !== '#') return;
+      e.preventDefault();
+      document.querySelectorAll(sel + '.' + cls).forEach(o => o.classList.remove(cls));
+      el.classList.add(cls);
+    }));
+  pick('.nav', 'active');
+
+
+  // Studies filter tabs: Toutes / Mes études / Partagées (rows carry data-s="mine", "shared" or both)
+  const body = document.getElementById('studies-body');
+  const none = document.getElementById('studies-none');
+  const tabs = [...document.querySelectorAll('.seg button')];
+  const scope = r => (r.dataset.s || '').split(' ');
+  const lower = document.querySelector('.lower');
+  const applyTab = () => {
+    const f = (document.querySelector('.seg .on') || tabs[0]).dataset.f;
+    [...body.rows].forEach(r => {
+      if (!r.dataset.s) return;
+      const hide = f !== 'all' && !scope(r).includes(f);
+      if (r.hidden !== hide) r.hidden = hide; // only write on change: no observer loop
+    });
+    const rows = [...body.rows].filter(r => r.dataset.s);
+    tabs.forEach(b => { const n = b.querySelector('em'); if (n) n.textContent = b.dataset.f === 'all' ? rows.length : rows.filter(r => scope(r).includes(b.dataset.f)).length; });
+    // "no study in this view" message (also covers the status filter of accueil.js, class f-off)
+    none.hidden = !rows.length || rows.some(r => !r.hidden && !r.classList.contains('f-off'));
+    lower.classList.toggle('is-empty', !rows.length); // nothing yet: compact studies / activity row
+  };
+  const select = b => {
+    tabs.forEach(o => { const on = o === b; o.classList.toggle('on', on); o.setAttribute('aria-selected', String(on)); o.tabIndex = on ? 0 : -1; });
+    applyTab();
+  };
+  tabs.forEach(b => b.addEventListener('click', () => select(b)));
+  tabs.forEach(b => { b.tabIndex = b.classList.contains('on') ? 0 : -1; });
+  document.querySelector('.seg').addEventListener('keydown', e => {
+    const i = tabs.indexOf(document.activeElement);
+    if (i < 0) return;
+    const j = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+    if (j == null) return;
+    e.preventDefault();
+    const b = tabs[(j + tabs.length) % tabs.length];
+    b.focus(); select(b);
+  });
+  // Rows are replaced by bridge.js (desktop app) or added by accueil.js (browser): keep counts and filter in step
+  new MutationObserver(applyTab).observe(body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'hidden'] });
+  applyTab();
+
+
+  // Module cards: selecting a card shows its details; "Lancer" opens the module
+  const mods = [...document.querySelectorAll('.mod')];
+  const openMod = m => mods.forEach(x => { const on = x === m && !x.classList.contains('open'); x.classList.toggle('open', on); x.setAttribute('aria-expanded', on); });
+  mods.forEach(m => {
+    m.addEventListener('click', e => { if (e.target.closest('.launch')) return; e.preventDefault(); openMod(m); });
+    m.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target === m) { e.preventDefault(); openMod(m); } });
+  });
+  document.addEventListener('click', e => { if (!e.target.closest('.mod')) openMod(null); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') openMod(null); });
+
+  // Hero quick links: live counts + jump to the section (with a short highlight)
+  const plural = (n, one, many) => n ? `${n} ${n > 1 ? many : one}` : '';
+  const hlCounts = () => {
+    const nS = document.querySelectorAll('#studies-body tr[data-label]').length;
+    const nT = document.querySelectorAll('.team .feed > li').length;
+    document.getElementById('hl-studies').textContent = plural(nS, 'étude', 'études') || 'Aucune étude';
+    document.getElementById('hl-team').textContent = nT ? `${plural(nT, 'action', 'actions')} aujourd'hui` : 'Aucune activité';
+  };
+  hlCounts();
+  new MutationObserver(hlCounts).observe(document.querySelector('.lower'), { childList: true, subtree: true });
+  document.querySelectorAll('.hl').forEach(a => a.addEventListener('click', e => {
+    const card = document.querySelector('.' + a.dataset.go);
+    if (!card) return;
+    e.preventDefault();
+    card.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'nearest' });
+    card.classList.remove('flash'); void card.offsetWidth; card.classList.add('flash');
+    const f = card.querySelector('.seg button.on, tbody tr[tabindex], .feed li');
+    if (f && f.focus) f.focus({ preventScroll: true });
+  }));
+
+  // Start-up: show the hero bridge, then the module drawings, once the page is visible
+  const stage = () => {
+    if (document.visibilityState !== 'visible') return;
+    document.removeEventListener('visibilitychange', stage);
+    const root = document.documentElement, next = f => requestAnimationFrame(() => requestAnimationFrame(f));
+    // wait until the window's first full-size frame is on screen, then one drawing per frame burst
+    next(() => setTimeout(() => { root.classList.remove('st-hero'); setTimeout(() => root.classList.remove('st-mods'), 180); }, 220));
+  };
+  document.addEventListener('visibilitychange', stage);
+  stage();
+
+  // Bridge type cycle: the logo "A" and the hero bridge change together, automatically
+  const bridges = [...document.querySelectorAll('.br')];
+  const logos = [...document.querySelectorAll('.logo')].map(l => [...l.querySelectorAll('.a')]);
+  let cur = 0, z = 1;
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  setInterval(() => {
+    if (document.hidden || still.matches) return; // no work while the window is hidden or motion is reduced
+    const prev = cur;
+    cur = (cur + 1) % 3;
+    logos.forEach(layers => {
+      // new A fades in above the old one; the old one is dropped once covered
+      layers[cur].style.zIndex = ++z;
+      layers[cur].classList.add('on');
+      setTimeout(() => layers[prev].classList.remove('on'), 950);
+    });
+    bridges.forEach((b, i) => b.classList.toggle('on', i === cur));
+  }, 5000);
+
+  // Ctrl+K -> search
+  const q = document.getElementById('q');
+  addEventListener('keydown', e => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); q.focus(); q.select(); }
+    else if (e.key === 'Escape' && document.activeElement === q) q.blur();
+  });
+})();
+</script>
+<script src="navigation.js"></script>
+<script src="modules-ui.js"></script>
+<script src="accueil.js"></script>
+<script src="bridge.js"></script>
+</body>
+</html>

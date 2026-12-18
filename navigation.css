@@ -1,0 +1,62 @@
+/* NOA – navigation commune à toutes les pages : logo NOA et menu hamburger.
+ * Le menu latéral (.side) n'occupe plus de colonne : c'est un volet qui glisse par-dessus la page. */
+
+/* ---------- Logo NOA d'origine (A animé) et nom, dans la barre du haut ---------- */
+/* The source image is 1024x1024 with lots of white space, crop to the wordmark */
+.logo{--h:28px;position:relative;isolation:isolate;display:block;overflow:hidden;height:var(--h);width:calc(var(--h)*2.6008);flex:none}
+.logo img{position:absolute;max-width:none;width:calc(var(--h)*3.8935);left:calc(var(--h)*-.6464);top:calc(var(--h)*-1.2091)}
+/* Animated "A": only the right part of each logo (x > 61.1 %) is layered on top of the base N + O */
+.logo .a{clip-path:inset(0 0 0 61.1%);opacity:0;filter:blur(3px);transform:translateY(4%);
+  transition:opacity .9s ease,filter .9s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
+.logo .a.on{opacity:1;filter:none;transform:none}
+.brand{display:flex;align-items:center;gap:14px;flex:none;color:var(--ink);white-space:nowrap}
+.brand-name{font-size:11.5px;font-weight:700;letter-spacing:.16em}
+
+/* ---------- Bouton hamburger ---------- */
+.burger{display:grid;place-items:center;flex:none;width:34px;height:34px;margin-right:-4px;padding:0;border:0;border-radius:7px;
+  background:none;color:var(--ink2);cursor:pointer;transition:background .15s,color .15s}
+.burger:hover{background:var(--bg);color:var(--ink)}
+.burger:focus-visible{outline:2px solid var(--g);outline-offset:1px}
+.burger[aria-expanded=true]{background:var(--g50);color:var(--g6)}
+.burger svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.burger line{transform-origin:12px 12px;transition:transform .2s ease,opacity .2s ease}
+.burger[aria-expanded=true] .l1{transform:rotate(45deg) translateY(6px)}
+.burger[aria-expanded=true] .l2{opacity:0}
+.burger[aria-expanded=true] .l3{transform:rotate(-45deg) translateY(-6px)}
+
+/* ---------- Volet de navigation : vert NOA (celui du O et du A du logo), texte clair ---------- */
+.side{position:fixed;top:46px;bottom:0;left:0;z-index:45;width:272px;max-width:86vw;
+  display:flex;flex-direction:column;justify-content:space-between;gap:16px;padding:14px 12px 12px;
+  background:linear-gradient(180deg,#17994a 0%,#14873f 60%,#117536 100%);color:#fff;
+  box-shadow:16px 0 40px rgba(10,40,22,.28);overflow:auto;
+  transform:translateX(-104%);visibility:hidden;transition:transform .22s cubic-bezier(.2,.8,.2,1),visibility 0s linear .22s}
+.menu-open .side{transform:none;visibility:visible;transition:transform .22s cubic-bezier(.2,.8,.2,1)}
+.side nav{display:flex;flex-direction:column;gap:2px}
+.side nav::before{content:attr(aria-label);padding:2px 12px 8px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.72)}
+.side nav+nav{padding-top:12px;border-top:1px solid rgba(255,255,255,.22)}
+.side .nav{position:relative;display:flex;flex-direction:row;align-items:center;gap:12px;width:100%;height:40px;padding:0 12px;
+  border:0;border-radius:7px;background:none;color:#fff;font-size:13.5px;font-weight:600;line-height:1.2;text-align:left;text-decoration:none;cursor:pointer}
+.side .nav br{display:none}
+.side .nav .i{width:19px;height:19px;stroke-width:1.9;color:rgba(255,255,255,.88)}
+.side .nav:hover{background:rgba(255,255,255,.12);color:#fff}
+.side .nav:hover .i{color:#fff}
+.side .nav:focus-visible{outline:2px solid #fff;outline-offset:-2px}
+.side .nav.active{background:rgba(255,255,255,.2);color:#fff;font-weight:700}
+.side .nav.active .i{color:#fff}
+.side .nav.active::before{content:"";position:absolute;left:0;top:9px;bottom:9px;width:3px;border-radius:0 3px 3px 0;background:#fff}
+
+/* Voile derrière le volet : un clic dessus referme le menu */
+.scrim{position:fixed;top:46px;right:0;bottom:0;left:0;z-index:44;background:rgba(12,24,17,.22);opacity:0;visibility:hidden;
+  transition:opacity .2s ease,visibility 0s linear .2s}
+.menu-open .scrim{opacity:1;visibility:visible;transition:opacity .2s ease}
+
+@media (max-width:1060px){.brand-name{display:none}}
+@media (prefers-reduced-motion:reduce){.side,.scrim,.burger line{transition:none!important}.logo .a{transition:opacity .3s!important;filter:none!important;transform:none!important}}
+@media print{.burger,.scrim,.side{display:none!important}}
+
+/* Retour à l'accueil (pages de module) */
+.home-back{display:inline-flex;align-items:center;gap:6px;flex:none;height:32px;padding:0 11px 0 9px;margin-left:4px;border:1px solid var(--line,#dfe5e2);border-radius:8px;background:#fff;color:var(--ink2,#3b4541);font-size:12.5px;font-weight:600;text-decoration:none;white-space:nowrap;transition:background .15s,border-color .15s,color .15s}
+.home-back:hover{background:var(--g50,#e8f5ee);border-color:#b9dcc6;color:var(--g6,#127a3c)}
+.home-back:focus-visible{outline:2px solid var(--g,#17994a);outline-offset:1px}
+.home-back svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:900px){.home-back span{display:none}.home-back{padding:0 7px}}
