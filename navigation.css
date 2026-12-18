@@ -42,6 +42,10 @@
 .side .nav:focus-visible{outline:2px solid #fff;outline-offset:-2px}
 .side .nav.active{background:rgba(255,255,255,.2);color:#fff;font-weight:700}
 .side .nav.active .i{color:#fff}
+/* "NOA CENTRE TECHNIQUE": the NOA wordmark as a small logo, at the height of the capitals */
+.nav-ct{display:inline-flex;align-items:center;gap:6px;letter-spacing:.03em}
+.nav-logo{--h:15px;position:relative;flex:none;overflow:hidden;height:var(--h);width:calc(var(--h)*2.6008)}
+.nav-logo img{position:absolute;max-width:none;width:calc(var(--h)*3.8935);left:calc(var(--h)*-.6464);top:calc(var(--h)*-1.2091)}
 .side .nav.active::before{content:"";position:absolute;left:0;top:9px;bottom:9px;width:3px;border-radius:0 3px 3px 0;background:#fff}
 
 /* Voile derrière le volet : un clic dessus referme le menu */

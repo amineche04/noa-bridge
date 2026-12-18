@@ -211,7 +211,7 @@
   /* Recherche de commandes, sur tous les onglets du module */
   function search(v) {
     const all = tabs().flatMap(t => t.g.flatMap(g => g.it.flatMap(b => b.gal ? b.gal.map(x => ({ l: x.tip || x.l, c: x.c, i: 'doc', t: t.l })) : b.menu ? b.menu.map(x => ({ l: x[0], c: x[1], i: b.i, t: t.l })) : [{ l: b.l, c: b.c, e: b.mod, i: b.i, t: t.l }])))
-      .concat(Object.entries(PAGES).map(([k, p]) => ({ l: p[1], c: typeof p[2] === 'string' ? p[2] : 'file:' + k, i: p[0], t: 'Fichier' })), SIDE.map(m => ({ l: m[2].replace('-<br>', ''), c: 'go:' + m[1], i: m[3], t: 'Module' })));
+      .concat(Object.entries(PAGES).map(([k, p]) => ({ l: p[1], c: typeof p[2] === 'string' ? p[2] : 'file:' + k, i: p[0], t: 'Fichier' })), SIDE.map(m => ({ l: m[2].replace('-<br>', '').replace(/<img[^>]*alt="([^"]*)"[^>]*>/g, '$1 ').replace(/<[^>]+>/g, ''), c: 'go:' + m[1], i: m[3], t: 'Module' })));
     const n = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''), seen = new Set();
     const r = v.trim() ? all.filter(x => n(x.l).includes(n(v.trim())) && !seen.has(x.l) && seen.add(x.l)).slice(0, 9) : [], box = $('#hits');
     box.hidden = !v.trim();
