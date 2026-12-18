@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NOA · Bridge Engineering — Tabliers de ponts types</title>
+<meta name="claude:search" content="Catalogue of standard bridge deck types grouped by structural family, with 3D views and cross-section drawings.">
 <style>
 *{box-sizing:border-box}
 :root{
@@ -143,8 +144,7 @@ h1{margin:10px 0 6px;font-family:var(--serif);font-size:34px;font-weight:500;let
 .fam-h{display:flex;align-items:center;gap:10px;min-height:30px}
 .fam-n{flex:none;padding:2px 7px;border-radius:4px;background:var(--g50);color:var(--g6);font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
 .fam-h h2{margin:0;font-family:var(--serif);font-size:23px;font-weight:500;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.fam > p{min-height:2.9em;margin:8px 0 12px;color:var(--ink2);font-size:12.5px;line-height:1.45}
-.fam-pic{display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--line2);border-radius:9px;background:#fff}
+.fam-pic{display:flex;margin-top:12px;flex-direction:column;overflow:hidden;border:1px solid var(--line2);border-radius:9px;background:#fff}
 .fam-pic img{display:block;width:100%}
 .fam-pic img:first-child{height:150px;object-fit:cover;object-position:50% 45%;transition:transform .4s ease}
 .fam:hover .fam-pic img:first-child{transform:scale(1.03)}
@@ -349,25 +349,21 @@ dialog.modal::backdrop{background:rgba(12,24,17,.45)}
   <section class="fams" id="fams" aria-label="Familles structurelles" hidden>
     <article class="fam" data-fam="poutres" style="--n:0">
       <div class="fam-h"><span class="fam-n">01</span><h2>Pont à poutres</h2></div>
-      <p>Tablier constitué de poutres longitudinales supportant l'hourdis.</p>
       <div class="fam-pic"><img src="img/ponts/vipp.jpg" alt="Pont à poutres : vue 3D" loading="lazy" decoding="async"><img src="img/ponts/cad/fam/poutres.svg" alt="Pont à poutres : coupe transversale" loading="lazy" decoding="async"></div>
       <div class="fam-f"><div class="fam-ms"><span class="fam-ml">Modèles disponibles</span><span class="fam-m">VIPP</span><span class="fam-m">PPBA</span></div><button type="button" class="fam-go" aria-pressed="false"><span>Configurer le modèle</span><svg class="i"><use href="#i-arrow"/></svg></button></div>
     </article>
     <article class="fam" data-fam="dalle" style="--n:1">
       <div class="fam-h"><span class="fam-n">02</span><h2>Pont-dalle</h2></div>
-      <p>Tablier constitué d'une dalle porteuse reposant directement sur ses appuis.</p>
       <div class="fam-pic"><img src="img/ponts/psida.jpg" alt="Pont-dalle : vue 3D" loading="lazy" decoding="async"><img src="img/ponts/cad/fam/dalle.svg" alt="Pont-dalle : coupe transversale" loading="lazy" decoding="async"></div>
       <div class="fam-f"><div class="fam-ms"><span class="fam-ml">Modèles disponibles</span><span class="fam-m">PSIDA</span><span class="fam-m">PSI-DP</span></div><button type="button" class="fam-go" aria-pressed="false"><span>Configurer le modèle</span><svg class="i"><use href="#i-arrow"/></svg></button></div>
     </article>
     <article class="fam" data-fam="cadre" style="--n:2">
       <div class="fam-h"><span class="fam-n">03</span><h2>Pont-cadre fermé</h2></div>
-      <p>Structure fermée constituée d'un tablier, de deux piédroits et d'un radier.</p>
       <div class="fam-pic"><img src="img/ponts/picf.jpg" alt="Pont-cadre fermé : vue 3D" loading="lazy" decoding="async"><img src="img/ponts/cad/fam/cadre.svg" alt="Pont-cadre fermé : coupe transversale" loading="lazy" decoding="async"></div>
       <div class="fam-f"><div class="fam-ms"><span class="fam-ml">Modèles disponibles</span><span class="fam-m">PICF</span></div><button type="button" class="fam-go" aria-pressed="false"><span>Configurer le modèle</span><svg class="i"><use href="#i-arrow"/></svg></button></div>
     </article>
     <article class="fam" data-fam="portique" style="--n:3">
       <div class="fam-h"><span class="fam-n">04</span><h2>Pont-portique ouvert</h2></div>
-      <p>Structure ouverte constituée d'un tablier reposant sur des appuis verticaux.</p>
       <div class="fam-pic"><img src="img/ponts/pipo.jpg" alt="Pont-portique ouvert : vue 3D" loading="lazy" decoding="async"><img src="img/ponts/cad/fam/portique.svg" alt="Pont-portique ouvert : coupe transversale" loading="lazy" decoding="async"></div>
       <div class="fam-f"><div class="fam-ms"><span class="fam-ml">Modèles disponibles</span><span class="fam-m">PIPO</span></div><button type="button" class="fam-go" aria-pressed="false"><span>Configurer le modèle</span><svg class="i"><use href="#i-arrow"/></svg></button></div>
     </article>
